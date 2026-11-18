@@ -34,16 +34,19 @@ export const viewport: Viewport = { themeColor: site.themeColor, width: "device-
  */
 const boot = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('scs-theme'),m=localStorage.getItem('scs-motion');d.dataset.theme=t==='light'?'light':'dark';d.dataset.motion=m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'reduce':'full');d.classList.add('js')}catch(e){d.dataset.theme='dark'}try{var k='${preloader.storageKey}',s=sessionStorage.getItem(k),c=navigator.connection;sessionStorage.setItem(k,'1');if(!s&&d.dataset.motion==='full'&&matchMedia('(min-width: 768px)').matches&&!(c&&c.saveData))d.dataset.intro='1'}catch(e){}})();`;
 
-// Google Tag Manager with Consent Mode: the container loads for every visitor, with storage denied until the
-// visitor accepts analytics cookies (a returning visitor's stored choice is applied at once). Ad storage stays
-// denied: the banner only asks about analytics. lib/prefs.ts sends the update when the choice changes.
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
-// Google Ads tag (conversion tracking), loaded inside the same hostname and Consent Mode guard as GTM below.
+// Google Consent Mode v2 (advanced) for GA4, Google Ads and Tag Manager. gtag.js always loads on the production hostname,
+// with ad_storage, ad_user_data, ad_personalization and analytics_storage denied: until the visitor accepts, Google
+// receives cookieless pings only. A returning visitor's stored "granted" choice applies at once, and lib/prefs.ts
+// upgrades analytics_storage when the visitor accepts. The consent default is set before any config or the container.
+// GA4 is configured here, not as a Tag Manager tag: the site sends its own events, so a GA4 tag would double-count.
+// The Google Ads tag (conversion tracking) sits behind the same hostname and consent guard.
 const ADS_ID = ADS_TAG_ID;
 // The whole boot is skipped off the production hostname, so previews and localhost send nothing.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 const gtmHost = new URL(site.url).hostname.replace(/\./g, "\\.");
-const gtmBoot = GTM_ID
-  ? `if(/^(www\\.)?${gtmHost}$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;(function(){var a='denied';try{if(localStorage.getItem('scs-consent')==='granted')a='granted'}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:a})})();(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${ADS_ID}';document.head.appendChild(s);gtag('js',new Date());gtag('config','${ADS_ID}')})();}`
+const analyticsBoot = GA_ID || GTM_ID || ADS_ID
+  ? `if(/^(www\\.)?${gtmHost}$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};(function(){var a='denied';try{if(localStorage.getItem('scs-consent')==='granted')a='granted'}catch(e){}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:a})})();gtag('js',new Date());${GA_ID ? `(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s)})();gtag('config','${GA_ID}',{anonymize_ip:true});` : ""}${ADS_ID ? `(function(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${ADS_ID}';document.head.appendChild(s)})();gtag('config','${ADS_ID}');` : ""}${GTM_ID ? `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');` : ""}}`
   : "";
 
 // Meta Pixel in <head> on the production hostname only. It runs in Meta's consent mode: the base code loads for every
@@ -57,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" data-theme="dark" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
-        {gtmBoot && <script dangerouslySetInnerHTML={{ __html: gtmBoot }} />}
+        {analyticsBoot && <script dangerouslySetInnerHTML={{ __html: analyticsBoot }} />}
         <script dangerouslySetInnerHTML={{ __html: metaBoot }} />
       </head>
       <body>
