@@ -6,15 +6,9 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
-import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { useApp } from "@/components/providers/AppProviders";
 import { prefs, serverPrefs } from "@/lib/prefs";
-import { isProdHost } from "@/lib/analytics";
-
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-
-const noSubscribe = () => () => {};
 
 function Cursor() {
   const dot = useRef<HTMLDivElement>(null), ring = useRef<HTMLDivElement>(null);
@@ -108,20 +102,13 @@ function ExitIntent() {
 
 export default function ChromeExtras() {
   const consent = useSyncExternalStore(prefs.subscribe, prefs.consent, serverPrefs.consent);
-  // GA4 loads on the production hostname only (not localhost, previews or dev hosts)
-  const prodHost = useSyncExternalStore(noSubscribe, isProdHost, () => false);
+  // GA4 and Tag Manager boot in app/layout.tsx under Consent Mode v2 (denied until Accept), not here.
   return (
     <>
       <Cursor />
       <ConsentBanner consent={consent} />
       <ExitIntent />
       {process.env.VERCEL_ANALYTICS ? <Analytics /> : null}
-      {GA_ID && prodHost && consent === "granted" && (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-          <Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}</Script>
-        </>
-      )}
     </>
   );
 }
