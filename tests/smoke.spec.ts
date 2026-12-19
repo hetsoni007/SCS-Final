@@ -220,11 +220,13 @@ test("work: case studies link to a working HTML prototype that opens in a new ta
   await page.getByRole("button", { name: "Run decision" }).click();
   await expect(page.locator("#result .big")).toHaveText("Approve");
   await page.goto("/work/spec-driven-architecture/");
-  await expect(page.getByRole("link", { name: /Open the live demo/ })).toHaveAttribute("href", "/demos/spec-traceability/index.html");
-  await page.goto("/demos/spec-traceability/index.html");
-  await page.locator('.node[data-id="API-001"]').click();
-  await page.getByRole("button", { name: "Approved" }).click();
-  await expect(page.locator("#smsg")).toContainText("Blocked");
+  await expect(page.getByRole("link", { name: /Open the live demo/ })).toHaveAttribute("href", "/demos/sda-studio/index.html");
+  await page.goto("/demos/sda-studio/index.html");
+  await expect(page.locator("#gauge")).toContainText("98");
+  await page.locator("#liblist").getByText("ADR-003").click();
+  await expect(page.locator("#main")).toContainText("Negative consequences");
+  await page.getByRole("button", { name: "Trace" }).click();
+  await expect(page.locator("#main")).toContainText("Trace graph");
 });
 
 test("home: proof tiles link to their evidence; the work index lists the live apps", async ({ page }) => {

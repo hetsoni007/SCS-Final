@@ -286,7 +286,7 @@ export const cases: CaseStudy[] = [
       { label: "Specifier", steps: ["Create assets from the catalogue", "Link each asset to what it answers to", "Resolve rule violations", "Promote from draft to proposed to approved"] },
       { label: "Architect / reviewer", steps: ["Open the trace graph", "Select an asset to see upstream and downstream", "Simulate a change and review the impact", "Export the generated files to the repository"] },
     ],
-    demo: { src: "/demos/spec-traceability/index.html", title: "Specification workbench prototype", intro: "Select any asset to trace its lineage, try to approve it (blockers apply), then simulate a change and watch the downstream assets get flagged for review.", height: 760 },
+    demo: { src: "/demos/sda-studio/index.html", title: "Specification workbench demo", intro: "The product's own interface, running in your browser on a sample project of 44 specification assets. Browse the eight-stage loop, edit an asset, try to approve it (the rules say what blocks it), follow the trace graph, run the checks, export the repository files, and try the copilot and the guided tours.", height: 760 },
   },
 ];
 
