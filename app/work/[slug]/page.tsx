@@ -66,13 +66,15 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
 
       {c.demo && (
         <section className="section !pt-6" aria-label="Interactive prototype"><div className="wrap">
-          <p className="eyebrow">Live demo</p>
-          <h2 className="h2 mt-3">Try the prototype.</h2>
-          <p className="muted mt-4 max-w-[680px]">{c.demo.intro}</p>
-          <div className="glass mt-8 overflow-hidden p-2" data-reveal>
-            <iframe src={c.demo.src} title={c.demo.title} loading="lazy" sandbox="allow-scripts allow-same-origin" className="block w-full rounded-lg bg-white" style={{ height: c.demo.height ?? 720, border: 0 }} />
+          <div className="glass spot flex flex-col gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10" data-reveal>
+            <div className="max-w-[680px]">
+              <p className="eyebrow">Live demo</p>
+              <h2 className="h2 mt-3">Try the prototype.</h2>
+              <p className="muted mt-4">{c.demo.intro}</p>
+              <p className="dim mt-3 text-[14px]">An HTML prototype with illustrative sample data, built to show how the product works. It opens in a new tab and sends nothing anywhere. The production system is a full-stack application.</p>
+            </div>
+            <a href={c.demo.src} target="_blank" rel="noopener" className="btn btn-primary btn-lg shrink-0" data-demo={c.slug}>Open the live demo ↗</a>
           </div>
-          <p className="dim mt-4 text-[14px]">An HTML prototype with illustrative sample data, built to show how the product works. The production system is a full-stack application. <a href={c.demo.src} target="_blank" rel="noopener" className="text-accent-2 underline underline-offset-4">Open the demo full screen ↗</a></p>
         </div></section>
       )}
 

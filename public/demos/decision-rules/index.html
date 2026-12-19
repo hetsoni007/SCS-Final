@@ -102,7 +102,25 @@ const $=s=>document.querySelector(s);
 let cur=SETS[0],state={},log=[];
 const clone=o=>JSON.parse(JSON.stringify(o));
 const orig=clone(SETS);
-function evalExpr(expr,facts){try{const f=new Function(...Object.keys(facts),"return !!("+expr+")");return{v:f(...Object.values(facts))}}catch(e){return{err:e.message}}}
+/* Safe expression evaluator (no eval / new Function, so it works under a strict Content-Security-Policy).
+   Supports: numbers, true/false, fact names, ( ), ! - unary, * / %, + -, < <= > >=, == != === !==, &&, || */
+function tokenize(src){const t=[],re=/\s*(?:(\d+(?:\.\d+)?)|([A-Za-z_]\w*)|(===|!==|==|!=|<=|>=|&&|\|\||[-+*\/%<>!()]))/y;let i=0;src=src.trim();
+ while(i<src.length){re.lastIndex=i;const m=re.exec(src);if(!m)throw new Error("Unexpected character '"+src[i]+"'");i=re.lastIndex;if(m[1]!==undefined)t.push({k:"n",v:parseFloat(m[1])});else if(m[2]!==undefined)t.push({k:"id",v:m[2]});else t.push({k:"op",v:m[3]})}return t}
+function evalExpr(expr,facts){try{const t=tokenize(expr);if(!t.length)throw new Error("Empty expression");let p=0;
+ const peek=()=>t[p],isOp=(...o)=>peek()&&peek().k==="op"&&o.includes(peek().v),eat=()=>t[p++];
+ function primary(){const x=eat();if(!x)throw new Error("Unexpected end of expression");
+  if(x.k==="n")return x.v;
+  if(x.k==="id"){if(x.v==="true")return true;if(x.v==="false")return false;if(!(x.v in facts))throw new Error("Unknown fact: "+x.v);return facts[x.v]}
+  if(x.v==="("){const v=or();if(!isOp(")"))throw new Error("Missing )");eat();return v}
+  throw new Error("Unexpected '"+x.v+"'")}
+ function unary(){if(isOp("!")){eat();return !unary()}if(isOp("-")){eat();return -unary()}return primary()}
+ function mul(){let v=unary();while(isOp("*","/","%")){const o=eat().v,r=unary();v=o==="*"?v*r:o==="/"?v/r:v%r}return v}
+ function add(){let v=mul();while(isOp("+","-")){const o=eat().v,r=mul();v=o==="+"?v+r:v-r}return v}
+ function rel(){let v=add();while(isOp("<","<=",">",">=")){const o=eat().v,r=add();v=o==="<"?v<r:o==="<="?v<=r:o===">"?v>r:v>=r}return v}
+ function eq(){let v=rel();while(isOp("==","!=","===","!==")){const o=eat().v,r=rel();v=(o==="=="||o==="===")?v===r:v!==r}return v}
+ function and(){let v=eq();while(isOp("&&")){eat();const r=eq();v=v&&r}return v}
+ function or(){let v=and();while(isOp("||")){eat();const r=and();v=v||r}return v}
+ const v=or();if(p<t.length)throw new Error("Unexpected '"+t[p].v+"'");return{v:!!v}}catch(e){return{err:e.message}}}
 function renderTabs(){$("#tabs").innerHTML=SETS.map(s=>`<button role="tab" class="${s===cur?"on":""}" data-id="${s.id}">${s.name}<small>${s.sub}</small></button>`).join("");
  document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{cur=SETS.find(s=>s.id===b.dataset.id);init()})}
 function init(){state={};cur.facts.forEach(f=>state[f[0]]=f[2]);renderTabs();$("#policy").textContent=cur.policyText;

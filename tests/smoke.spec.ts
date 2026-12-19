@@ -211,16 +211,20 @@ test("work: filters, case-study page and next-project link", async ({ page }) =>
   await expect(page).toHaveURL(/\/work\/web3-creator\/?$/);
 });
 
-test("work: case studies embed a working HTML prototype", async ({ page }) => {
+test("work: case studies link to a working HTML prototype that opens in a new tab", async ({ page }) => {
   await page.goto("/work/decision-rules-platform/");
-  const frame = page.frameLocator('iframe[title="Decision rules prototype"]');
-  await frame.getByRole("button", { name: "Run decision" }).click();
-  await expect(frame.locator("#result .big")).toHaveText("Approve");
+  const link = page.getByRole("link", { name: /Open the live demo/ });
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("href", "/demos/decision-rules/index.html");
+  await page.goto("/demos/decision-rules/index.html");
+  await page.getByRole("button", { name: "Run decision" }).click();
+  await expect(page.locator("#result .big")).toHaveText("Approve");
   await page.goto("/work/spec-driven-architecture/");
-  const spec = page.frameLocator('iframe[title="Specification workbench prototype"]');
-  await spec.locator('.node[data-id="API-001"]').click();
-  await spec.getByRole("button", { name: "Approved" }).click();
-  await expect(spec.locator("#smsg")).toContainText("Blocked");
+  await expect(page.getByRole("link", { name: /Open the live demo/ })).toHaveAttribute("href", "/demos/spec-traceability/index.html");
+  await page.goto("/demos/spec-traceability/index.html");
+  await page.locator('.node[data-id="API-001"]').click();
+  await page.getByRole("button", { name: "Approved" }).click();
+  await expect(page.locator("#smsg")).toContainText("Blocked");
 });
 
 test("home: proof tiles link to their evidence; the work index lists the live apps", async ({ page }) => {
