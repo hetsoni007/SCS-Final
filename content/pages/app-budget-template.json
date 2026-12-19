@@ -1,0 +1,409 @@
+{
+ "slug": "app-budget-template",
+ "path": "/app-budget-template/",
+ "meta": {
+  "title": "Free App Budget & Cost Breakdown Template (Excel)",
+  "description": "Free app development budget template for Excel and Google Sheets: build cost by feature, contingency and year-one running costs. Instant download.",
+  "robots": "index,follow,max-image-preview:large",
+  "canonical": "https://soniconsultancyservices.com/app-budget-template/",
+  "ogTitle": "Free App Budget & Cost Breakdown Template",
+  "ogDescription": "Plan your app budget line by line, with contingency and year-one running costs. Excel / Google Sheets.",
+  "ogType": "website",
+  "keywords": "mobile app development budget template, app development cost breakdown excel, app budget template, app cost spreadsheet, app development budget"
+ },
+ "h1": "Budget Your App Line by Line, Not by Guess.",
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Organization",
+   "name": "Soni Consultancy Services",
+   "url": "https://soniconsultancyservices.com",
+   "logo": "https://soniconsultancyservices.com/favicon.svg",
+   "sameAs": [
+    "https://www.linkedin.com/in/hetsoni/",
+    "https://www.instagram.com/soni.consultancyservices/",
+    "https://www.facebook.com/soniconsultancyservices",
+    "https://medium.com/@hetsoni9398"
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://soniconsultancyservices.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "App Budget Template",
+     "item": "https://soniconsultancyservices.com/app-budget-template/"
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is in the app budget template?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A spreadsheet that breaks an app build into line items (discovery, design, mobile, backend, QA and launch) with low and high hour estimates, your hourly rate, contingency, and the running costs for year one such as store accounts, hosting and maintenance."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are the hours in the template a quote?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. They are starting estimates to show how a build breaks down. Replace them with your own scope. Tick or untick the Include column to switch features in or out."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work in Excel and Google Sheets?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It is a standard XLSX file with live formulas. It opens in Excel, Google Sheets, Numbers and LibreOffice."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does my app cost more than the template says?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cost is driven mostly by backend complexity: real-time data, payments, offline sync, role-based access and integrations. Add them as extra rows. Our free app cost calculator gives a quick range, and a call gets you a fixed-price proposal."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get the template?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fill in the short form and the download appears on the page straight away."
+     }
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "blocks": [
+    {
+     "t": "group",
+     "cls": "scoping-grid",
+     "blocks": [
+      {
+       "t": "eyebrow",
+       "text": "FREE TEMPLATE"
+      },
+      {
+       "t": "h",
+       "level": 1,
+       "html": "Budget Your App Line by Line, Not by Guess."
+      },
+      {
+       "t": "p",
+       "html": "A spreadsheet that breaks an app build into features, hours, contingency and year-one running costs, so you can see where the money goes and what to cut."
+      },
+      {
+       "t": "grid",
+       "cls": "benefit-grid",
+       "items": [
+        {
+         "cls": "benefit",
+         "blocks": [
+          {
+           "t": "h",
+           "level": 4,
+           "html": "✓ Cost by feature"
+          },
+          {
+           "t": "p",
+           "html": "Discovery, design, mobile, backend, QA and launch, each with low and high estimates."
+          }
+         ]
+        },
+        {
+         "cls": "benefit",
+         "blocks": [
+          {
+           "t": "h",
+           "level": 4,
+           "html": "✓ Switch features on and off"
+          },
+          {
+           "t": "p",
+           "html": "Untick a feature and the budget recalculates."
+          }
+         ]
+        },
+        {
+         "cls": "benefit",
+         "blocks": [
+          {
+           "t": "h",
+           "level": 4,
+           "html": "✓ Contingency built in"
+          },
+          {
+           "t": "p",
+           "html": "Set your buffer. 15 to 25 percent is typical."
+          }
+         ]
+        },
+        {
+         "cls": "benefit",
+         "blocks": [
+          {
+           "t": "h",
+           "level": 4,
+           "html": "✓ Year-one running costs"
+          },
+          {
+           "t": "p",
+           "html": "Store accounts, hosting, services and maintenance, not just the build."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "html": "<strong>Use it with any team.</strong> Replace the starting hours with quotes from your vendors and compare like with like."
+      },
+      {
+       "t": "buttons",
+       "items": [
+        {
+         "label": "Get the template (free) →",
+         "href": "#form",
+         "variant": "primary"
+        },
+        {
+         "label": "Or book a call",
+         "href": "https://calendly.com/het-soni-soniconsultancyservices/introductory",
+         "variant": "glass"
+        }
+       ]
+      },
+      {
+       "t": "form",
+       "id": "budgetTemplateForm",
+       "fields": [
+        {
+         "name": "name",
+         "id": "sgName",
+         "type": "text",
+         "label": "First name",
+         "placeholder": "James",
+         "required": true
+        },
+        {
+         "name": "email",
+         "id": "sgEmail",
+         "type": "email",
+         "label": "Work email",
+         "placeholder": "james@company.com",
+         "required": true
+        },
+        {
+         "name": "company",
+         "id": "sgCompany",
+         "type": "text",
+         "label": "Company",
+         "placeholder": "Acme Inc.",
+         "required": false
+        },
+        {
+         "name": "stage",
+         "id": "sgStage",
+         "type": "select",
+         "label": "Stage",
+         "required": false,
+         "options": [
+          "Select your stage",
+          "Just an idea",
+          "Prototype / MVP started",
+          "MVP ready, raising funds",
+          "Post-launch, scaling"
+         ]
+        }
+       ],
+       "submit": "Send me the download →",
+       "title": "Download the template",
+       "sub": "Instant download. No waiting on an email. Excel / Google Sheets, free.",
+       "note": "No spam. By downloading you agree to our privacy policy.",
+       "success": "<strong>✓ Your template is ready.</strong>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "Why budget properly"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "html": "Most app budgets cover the build and forget everything after it.",
+     "cls": "h2"
+    },
+    {
+     "t": "grid",
+     "items": [
+      {
+       "blocks": [
+        {
+         "t": "text",
+         "html": "❌"
+        },
+        {
+         "t": "p",
+         "html": "<strong>Single-number quotes</strong> — A total with no breakdown makes it impossible to compare vendors or cut scope sensibly."
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "text",
+         "html": "❌"
+        },
+        {
+         "t": "p",
+         "html": "<strong>No contingency</strong> — Every build finds surprises. Without a buffer, they become an argument."
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "text",
+         "html": "❌"
+        },
+        {
+         "t": "p",
+         "html": "<strong>Forgotten running costs</strong> — Hosting, store fees, third-party services and maintenance arrive every month after launch."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "html": "A line-by-line budget makes trade-offs visible: you can see exactly what a feature costs before you commit to it."
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "Who this is for"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "html": "Founders and product owners planning an app.",
+     "cls": "h2"
+    },
+    {
+     "t": "p",
+     "html": "If you are comparing quotes, preparing a funding request, or deciding what goes into version one, this template gives you a structure to work from."
+    },
+    {
+     "t": "p",
+     "html": "The hours are examples, not promises. Overwrite them with your own."
+    },
+    {
+     "t": "p",
+     "html": "The only people this <em>won't</em> help: if you've already built your app and it works perfectly, you probably don't need it."
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "FAQ"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "html": "Common questions.",
+     "cls": "h2"
+    },
+    {
+     "t": "faq",
+     "items": [
+      {
+       "q": "What is in the app budget template?",
+       "a": "A spreadsheet that breaks an app build into line items (discovery, design, mobile, backend, QA and launch) with low and high hour estimates, your hourly rate, contingency, and the running costs for year one such as store accounts, hosting and maintenance."
+      },
+      {
+       "q": "Are the hours in the template a quote?",
+       "a": "No. They are starting estimates to show how a build breaks down. Replace them with your own scope. Tick or untick the Include column to switch features in or out."
+      },
+      {
+       "q": "Does it work in Excel and Google Sheets?",
+       "a": "Yes. It is a standard XLSX file with live formulas. It opens in Excel, Google Sheets, Numbers and LibreOffice."
+      },
+      {
+       "q": "Why does my app cost more than the template says?",
+       "a": "Cost is driven mostly by backend complexity: real-time data, payments, offline sync, role-based access and integrations. Add them as extra rows. Our free app cost calculator gives a quick range, and a call gets you a fixed-price proposal."
+      },
+      {
+       "q": "How do I get the template?",
+       "a": "Fill in the short form and the download appears on the page straight away."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "panel",
+     "cls": "glass",
+     "blocks": [
+      {
+       "t": "h",
+       "level": 2,
+       "html": "Want a fixed-price number instead?",
+       "cls": "h2"
+      },
+      {
+       "t": "p",
+       "html": "Download the template, or book a free call and get a scoped fixed-price proposal within 48 hours.",
+       "cls": "lead"
+      },
+      {
+       "t": "buttons",
+       "items": [
+        {
+         "label": "Get the template (free)",
+         "href": "#form",
+         "variant": "primary"
+        },
+        {
+         "label": "Book a Call",
+         "href": "https://calendly.com/het-soni-soniconsultancyservices/introductory",
+         "variant": "glass"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

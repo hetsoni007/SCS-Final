@@ -154,6 +154,22 @@ test("scoping guide: form reveals the PDF download", async ({ page }) => {
   expect((await page.request.get("/assets/app-scoping-guide.pdf")).headers()["content-type"]).toContain("pdf");
 });
 
+for (const m of [
+  { page: "/app-audit-checklist/", label: "Download the checklist (PDF)", file: "/assets/mobile-app-audit-checklist.pdf", type: "pdf" },
+  { page: "/app-budget-template/", label: "Download the spreadsheet (XLSX)", file: "/assets/app-budget-template.xlsx", type: "" },
+]) {
+  test(`lead magnet ${m.page}: form reveals the download`, async ({ page }) => {
+    await page.goto(m.page);
+    await page.getByLabel("First name").fill("Test");
+    await page.getByLabel("Work email").fill("founder@example.com");
+    await page.getByRole("button", { name: /Send me the download/ }).click();
+    await expect(page.getByRole("link", { name: m.label })).toHaveAttribute("href", m.file);
+    const res = await page.request.get(m.file);
+    expect(res.status()).toBe(200);
+    if (m.type) expect(res.headers()["content-type"]).toContain(m.type);
+  });
+}
+
 test("blog: decision tool runs to a result; filters and search work", async ({ page }) => {
   await page.goto("/blog/can-ai-build-my-app");
   const tool = page.locator(".prose .glass").filter({ hasText: "5 questions" });
@@ -193,6 +209,18 @@ test("work: filters, case-study page and next-project link", async ({ page }) =>
   await expect(page.getByText(/Designed to cut average shift-fill time/)).toBeVisible(); // claim stays hedged
   await page.getByRole("link", { name: /Next project/ }).click();
   await expect(page).toHaveURL(/\/work\/web3-creator\/?$/);
+});
+
+test("work: case studies embed a working HTML prototype", async ({ page }) => {
+  await page.goto("/work/decision-rules-platform/");
+  const frame = page.frameLocator('iframe[title="Decision rules prototype"]');
+  await frame.getByRole("button", { name: "Run decision" }).click();
+  await expect(frame.locator("#result .big")).toHaveText("Approve");
+  await page.goto("/work/spec-driven-architecture/");
+  const spec = page.frameLocator('iframe[title="Specification workbench prototype"]');
+  await spec.locator('.node[data-id="API-001"]').click();
+  await spec.getByRole("button", { name: "Approved" }).click();
+  await expect(spec.locator("#smsg")).toContainText("Blocked");
 });
 
 test("home: proof tiles link to their evidence; the work index lists the live apps", async ({ page }) => {

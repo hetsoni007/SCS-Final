@@ -29,6 +29,11 @@ export type CaseStudy = {
   shots: Shot[];
   flows?: { label: string; steps: string[] }[];
   industryPage?: string;
+  /** Optional <title> / meta description overrides (default: title + summary). */
+  seoTitle?: string;
+  metaDescription?: string;
+  /** Embedded interactive HTML prototype (served from /public/demos). */
+  demo?: { src: string; title: string; intro: string; height?: number };
 };
 
 const P = "/assets/portfolio/";
@@ -152,6 +157,7 @@ export const cases: CaseStudy[] = [
     slug: "store-ops",
     kind: "live",
     title: "Retail Operations Platform",
+    seoTitle: "Store Operations App",
     short: "Store Operations",
     tagline: "Digital checklists, forms, staff monitoring & training",
     eyebrow: "Retail Operations · Name withheld (NDA)",
@@ -198,6 +204,7 @@ export const cases: CaseStudy[] = [
     eyebrow: "Web3 · Social + Wallet + NFT · Name withheld (NDA)",
     industry: "Web3 / creator economy",
     status: "✦ Product & UI/UX design concept",
+    metaDescription: "A Web3 creator-economy concept: a social network, multi-chain crypto wallet and NFT marketplace in one dark, premium app for creators.",
     summary: "A Web3 creator-economy concept — a social network, a multi-chain crypto wallet and an NFT marketplace in one premium dark experience, so creators can publish, mint and get paid inside a single app.",
     notes: [
       { k: "Wallet", html: "A built-in <strong>multi-chain wallet</strong> with a native token, deposit/withdraw and balances across BTC, ETH, XRP and more." },
@@ -218,6 +225,7 @@ export const cases: CaseStudy[] = [
     eyebrow: "Music FinTech · Social investing · Name withheld (NDA)",
     industry: "Music FinTech / social investing",
     status: "✦ Product & UI/UX design concept",
+    metaDescription: "A fan-investing app concept: discover emerging artists, back them with fractional shares tied to milestones, and track a portfolio.",
     summary: "A concept for a fan-investing app — discover emerging music artists, back them with fractional \"shares\" tied to their career milestones, and watch a personal portfolio grow inside a social feed of the artists you follow.",
     notes: [
       { k: "Discover", html: "A home feed of <strong>hot new artists</strong> and people to follow, each with a live offering open to back." },
@@ -235,6 +243,50 @@ export const cases: CaseStudy[] = [
       { src: P + "fan-investing-4.webp", alt: "Fan investment platform list of artists held in portfolio", cap: "Your artist holdings" },
     ],
     industryPage: "/fintech-app-development/",
+  },
+  {
+    slug: "decision-rules-platform",
+    kind: "shipped",
+    title: "Business Rules Decision Platform",
+    short: "Rules Platform",
+    tagline: "Author, test, version and serve business rules as decision APIs",
+    eyebrow: "Enterprise · Decisioning platform · Name withheld (NDA)",
+    industry: "Financial services & enterprise decisioning",
+    status: "Built platform · interactive prototype below",
+    summary: "A multi-domain decision platform where business rules are authored, tested, versioned and published in a browser studio, then served through one decision API per rule set, with every decision recorded and explained.",
+    problem: "Business rules such as credit policy, pricing, fraud and triage logic live in code, so every change needs a developer and a release, and nobody can easily explain why a past decision came out the way it did.",
+    solution: "A rule studio with nested condition groups and a validating expression editor, immutable published versions, scenario tests, four hit policies (first match, collect, scorecard, unanimous), and a decision log that records the facts, the rules that fired and the outcome.",
+    result: "Rule changes become a <strong>controlled publish</strong> instead of a code release, and each decision can be replayed and explained from the log.",
+    metrics: [],
+    stack: [".NET 10", "Microsoft RulesEngine", "MongoDB", "Redis", "Clean Architecture", "CQRS", "Server-Sent Events", ".NET Aspire"],
+    shots: [],
+    flows: [
+      { label: "Rule author", steps: ["Pick a business domain and its fact vocabulary", "Write rules with ALL/ANY condition groups", "Run scenarios on the test bench", "Publish an immutable version"] },
+      { label: "Decision API", steps: ["A system posts facts to the rule set endpoint", "The active version is served from cache", "Rules are evaluated under the hit policy", "The decision and its explanation are stored and streamed to the dashboard"] },
+    ],
+    demo: { src: "/demos/decision-rules/index.html", title: "Decision rules prototype", intro: "Pick a rule set, change the facts or edit a rule expression, and run the decision. It runs entirely in your browser with sample data.", height: 760 },
+  },
+  {
+    slug: "spec-driven-architecture",
+    kind: "shipped",
+    title: "Specification-Driven Architecture Workbench",
+    short: "Spec Workbench",
+    tagline: "Link architecture decisions, contracts and tests into one traceable chain",
+    eyebrow: "Enterprise · Architecture tooling · Name withheld (NDA)",
+    industry: "Software architecture & engineering governance",
+    status: "Built platform · interactive prototype below",
+    summary: "A web tool for Specification-Driven Architecture: author specification assets, link them into chains from requirement to verification, move them through a lifecycle, and generate the repository files a team keeps beside its code.",
+    problem: "Architecture intent ends up scattered across documents and diagrams, so teams cannot tell which decision answers which requirement, what a change will affect, or whether the specification is healthy enough to build from.",
+    solution: "A catalogue of specification asset types across eight stages, a link graph with a trace view, lifecycle states with promotion rules, a health score, impact analysis and generated repo files, with an optional AI copilot to draft and review assets.",
+    result: "Every asset answers to something upstream, <strong>changes show their downstream impact</strong>, and the specification can be exported as plain files that live in version control.",
+    metrics: [],
+    stack: ["ASP.NET Core", ".NET 10", "MongoDB", "Clean Architecture", "Vanilla JS front end", "Claude API (optional copilot)", "Podman", "Azure Bicep"],
+    shots: [],
+    flows: [
+      { label: "Specifier", steps: ["Create assets from the catalogue", "Link each asset to what it answers to", "Resolve rule violations", "Promote from draft to proposed to approved"] },
+      { label: "Architect / reviewer", steps: ["Open the trace graph", "Select an asset to see upstream and downstream", "Simulate a change and review the impact", "Export the generated files to the repository"] },
+    ],
+    demo: { src: "/demos/spec-traceability/index.html", title: "Specification workbench prototype", intro: "Select any asset to trace its lineage, try to approve it (blockers apply), then simulate a change and watch the downstream assets get flagged for review.", height: 760 },
   },
 ];
 

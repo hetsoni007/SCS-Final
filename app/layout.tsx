@@ -23,7 +23,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, "max-image-preview": "large" },
   openGraph: { siteName: site.name, type: "website" },
   twitter: { card: "summary_large_image" },
-  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }] },
+  icons: { icon: [{ url: "/favicon.svg", type: "image/svg+xml" }, { url: "/favicon.ico", sizes: "48x48" }] },
+  alternates: { types: { "application/rss+xml": "/blog/rss.xml" } },
   verification: { google: "-EHgNS5_QI6acSrvKxMND0pMtFpbAC6SAm4x_Q-nB0Q" },
 };
 export const viewport: Viewport = { themeColor: site.themeColor, width: "device-width", initialScale: 1 };

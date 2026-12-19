@@ -1,0 +1,104 @@
+---
+slug: "react-native-app-audit-rescue-or-rewrite"
+title: "React Native App Audit: Rescue the Codebase or Rewrite It? (2026)"
+metaTitle: "React Native App Audit: Rescue or Rewrite? (2026 Guide)"
+description: "Inherited a React Native app that is slow, buggy or undocumented? How to audit it, the signs that justify a rewrite, and when targeted fixes are cheaper."
+canonical: "https://soniconsultancyservices.com/blog/react-native-app-audit-rescue-or-rewrite"
+ogTitle: "React Native App Audit: Rescue the Codebase or Rewrite It?"
+ogDescription: "How to audit an inherited React Native app and decide between rescue and rewrite, with evidence instead of gut feel."
+categories: ["Mobile","Engineering"]
+lead: "An app that mostly works but nobody trusts is one of the most expensive situations in software. The instinct is often to start again. Sometimes that is right. More often an audit shows a smaller, cheaper path. Here is how to find out which one you are in."
+author: "Het Soni"
+readTime: "9 min read"
+dateLabel: "December 2026"
+datePublished: "2026-12-19"
+dateModified: "2026-12-19"
+excerpt: "How to audit an inherited React Native app and choose between rescue and rewrite using evidence."
+indexOrder: 46
+indexFilter: "mobile strategy"
+cta: {"heading":"Want a second opinion on your codebase?","body":"We audit React Native and MERN apps and return a prioritised written report: what is risky, what is fine, and whether a rescue or a rewrite is the cheaper route.","buttons":[{"label":"Download the audit checklist","href":"/app-audit-checklist/"},{"label":"Book a Free Call →","href":"https://calendly.com/het-soni-soniconsultancyservices/introductory"}]}
+related: ["react-native-consulting-services","mobile-app-security-checklist","react-native-new-architecture-2026","ci-cd-react-native"]
+hasWidget: false
+---
+
+## Why apps end up needing an audit
+
+Apps usually reach an audit for one of four reasons: the original team or freelancer has left, a launch or investor review is coming, the app has become slow or crash-prone, or the business wants to add features and developers say "we cannot touch that part". The common thread is lost confidence. Nobody can say, with evidence, what state the app is in.
+
+An audit replaces opinion with a list. Before deciding anything about a rewrite, get the list.
+
+## Step 0: secure the keys to the kingdom
+
+Before reading a line of code, confirm you control the things that cannot be recovered easily:
+
+-   **Source repository** — you are an owner, not a guest, and there are at least two admins.
+-   **Apple Developer and Google Play accounts** — registered to your company, not to a developer's personal account.
+-   **Signing keys and keystores** — backed up somewhere you control. Losing the Android upload key or the iOS signing setup turns every release into a project.
+-   **Backend, database, domain and cloud accounts** — owned by you, with credentials you can rotate.
+
+If any of these belong to someone else, fixing that comes before everything else.
+
+## Step 1: the six things worth auditing
+
+A useful audit is not a style review. It looks at the areas that carry business risk. Our [free mobile app audit checklist](/app-audit-checklist/) lists 47 checks across them:
+
+1.  **Security** — secrets in the bundle, token storage, transport security, authentication handled on the server. A sensible baseline is the OWASP Mobile Application Security Verification Standard (MASVS). See also our [mobile app security checklist](/blog/mobile-app-security-checklist).
+2.  **Privacy and compliance** — store privacy declarations that match reality, consent, account deletion, regional rules.
+3.  **Architecture and code health** — separation of concerns, TypeScript strictness, consistent state and navigation, error and offline handling.
+4.  **Performance** — cold start on a mid-range Android phone, list rendering, bundle size, unnecessary re-renders.
+5.  **Dependencies and upgrade path** — how far behind React Native or Expo is, abandoned libraries, and the [New Architecture](/blog/react-native-new-architecture-2026) plan.
+6.  **Release and operations** — CI/CD, monitoring, crash reporting, staged rollouts and a rollback path. See [CI/CD for React Native](/blog/ci-cd-react-native).
+
+## Step 2: measure, do not guess
+
+Anecdotes such as "it feels slow" or "it crashes sometimes" are not findings. Turn them into numbers:
+
+-   Crash-free sessions and the top crash causes from your crash reporter (if none is installed, that is finding number one).
+-   Cold start time and screen load time on a real mid-range Android device.
+-   The number of dependencies, how many are outdated, and how many have known vulnerabilities according to a dependency audit tool.
+-   Test coverage of the critical paths, not the overall percentage.
+-   How long it takes a developer who has never seen the project to run it locally.
+
+That last one is revealing. If a competent developer cannot run the app in a day, the real problem is documentation and setup, which is cheap to fix.
+
+## Rescue or rewrite: the decision rules
+
+Rewrites are tempting because the old code is unfamiliar and the new code is imaginary. Imaginary code has no bugs yet. Use evidence.
+
+**A rescue (targeted fixes and staged refactoring) is usually right when:**
+
+-   The data model and core user flows are sound.
+-   Problems cluster in a few screens, modules or dependencies.
+-   The app is on a supported version of React Native, or can reach one in a reasonable upgrade.
+-   The product works for users, and the issues are speed, stability and maintainability.
+
+**A rewrite is usually right when:**
+
+-   The data model is wrong in a way that touches nearly every feature.
+-   The framework or key dependencies are end-of-life, with no practical upgrade path.
+-   Most screens would have to change anyway for a redesign.
+-   Security problems are structural, for example business rules that live only in the client.
+-   The cost of each new feature keeps rising and the audit shows why.
+
+A third option is often the best: **rescue in stages.** Stabilise and instrument first, then replace the worst modules one at a time while the app keeps shipping. It avoids the "big bang" risk of a rewrite, where you pay for two systems and ship nothing for months.
+
+## What a good audit report contains
+
+-   A one-page summary a non-technical owner can act on.
+-   Findings ranked by business risk and effort, not by how interesting they are.
+-   Quick wins that can be done in days.
+-   Two or three options (for example stabilise, staged refactor, rebuild) with trade-offs and rough effort.
+-   A recommendation, and what evidence would change it.
+
+If a report ends with "rewrite everything" and no evidence, ask for the evidence.
+
+## How long does it take?
+
+A focused audit of a typical app takes days to a couple of weeks, depending on size, access and how much documentation exists. The output is a decision, which is worth more than the report itself.
+
+## Next steps
+
+1.  Run the [audit checklist](/app-audit-checklist/) yourself. It takes about 30 minutes.
+2.  Confirm ownership of repos, store accounts and signing keys.
+3.  Install crash reporting if you have none.
+4.  If you want an independent view, our [React Native consulting](/react-native-consulting/) engagements start with a free call and a fixed-fee scope.

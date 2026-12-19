@@ -18,8 +18,9 @@ export const generateStaticParams = () => cases.map((c) => ({ slug: c.slug }));
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const c = caseBySlug((await params).slug);
   if (!c) return {};
-  const title = `${c.title} — ${c.kind === "concept" ? "Design Concept" : "Case Study"} | Soni Consultancy Services`;
-  return { title, description: c.summary, alternates: { canonical: `${site.url}/work/${c.slug}/` }, openGraph: { title, description: c.summary, url: `${site.url}/work/${c.slug}/`, type: "article" } };
+  const title = `${c.seoTitle ?? c.title} — ${c.kind === "concept" ? "Design Concept" : "Case Study"} | Soni Consultancy`;
+  const description = c.metaDescription ?? c.summary;
+  return { title, description, alternates: { canonical: `${site.url}/work/${c.slug}/` }, openGraph: { title, description, url: `${site.url}/work/${c.slug}/`, type: "article" } };
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
@@ -60,6 +61,18 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
               <p className="muted mt-3"><Rich html={v} /></p>
             </div>
           ))}
+        </div></section>
+      )}
+
+      {c.demo && (
+        <section className="section !pt-6" aria-label="Interactive prototype"><div className="wrap">
+          <p className="eyebrow">Live demo</p>
+          <h2 className="h2 mt-3">Try the prototype.</h2>
+          <p className="muted mt-4 max-w-[680px]">{c.demo.intro}</p>
+          <div className="glass mt-8 overflow-hidden p-2" data-reveal>
+            <iframe src={c.demo.src} title={c.demo.title} loading="lazy" sandbox="allow-scripts allow-same-origin" className="block w-full rounded-lg bg-white" style={{ height: c.demo.height ?? 720, border: 0 }} />
+          </div>
+          <p className="dim mt-4 text-[14px]">An HTML prototype with illustrative sample data, built to show how the product works. The production system is a full-stack application. <a href={c.demo.src} target="_blank" rel="noopener" className="text-accent-2 underline underline-offset-4">Open the demo full screen ↗</a></p>
         </div></section>
       )}
 
