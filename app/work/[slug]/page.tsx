@@ -18,8 +18,9 @@ export const generateStaticParams = () => cases.map((c) => ({ slug: c.slug }));
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const c = caseBySlug((await params).slug);
   if (!c) return {};
-  const title = `${c.title} — ${c.kind === "concept" ? "Design Concept" : "Case Study"} | Soni Consultancy Services`;
-  return { title, description: c.summary, alternates: { canonical: `${site.url}/work/${c.slug}/` }, openGraph: { title, description: c.summary, url: `${site.url}/work/${c.slug}/`, type: "article" } };
+  const title = `${c.seoTitle ?? c.title} — ${c.kind === "concept" ? "Design Concept" : "Case Study"} | Soni Consultancy`;
+  const description = c.metaDescription ?? c.summary;
+  return { title, description, alternates: { canonical: `${site.url}/work/${c.slug}/` }, openGraph: { title, description, url: `${site.url}/work/${c.slug}/`, type: "article" } };
 }
 
 export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
@@ -60,6 +61,20 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
               <p className="muted mt-3"><Rich html={v} /></p>
             </div>
           ))}
+        </div></section>
+      )}
+
+      {c.demo && (
+        <section className="section !pt-6" aria-label="Interactive prototype"><div className="wrap">
+          <div className="glass spot flex flex-col gap-6 p-8 md:flex-row md:items-center md:justify-between md:p-10" data-reveal>
+            <div className="max-w-[680px]">
+              <p className="eyebrow">Live demo</p>
+              <h2 className="h2 mt-3">Try the prototype.</h2>
+              <p className="muted mt-4">{c.demo.intro}</p>
+              <p className="dim mt-3 text-[14px]">An HTML prototype with illustrative sample data, built to show how the product works. It opens in a new tab and sends nothing anywhere. The production system is a full-stack application.</p>
+            </div>
+            <a href={c.demo.src} target="_blank" rel="noopener" className="btn btn-primary btn-lg shrink-0" data-demo={c.slug}>Open the live demo ↗</a>
+          </div>
         </div></section>
       )}
 

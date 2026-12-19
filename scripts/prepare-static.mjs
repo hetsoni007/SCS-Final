@@ -26,6 +26,8 @@ for (const file of walk(dest)) {
   const rel = relative(dest, file);
   const base = rel.split("/").pop();
   if (base === "opengraph-image") { renameSync(file, `${file}.png`); images++; continue; }
+  // demos/ holds standalone HTML prototypes (iframed from case studies): served as-is at /demos/<name>/index.html
+  if (rel.startsWith("demos/")) continue;
   if (base.endsWith(".html") && rel !== "index.html" && rel !== "404.html") {
     const target = join(dest, rel.slice(0, -".html".length), "index.html");
     mkdirSync(dirname(target), { recursive: true });

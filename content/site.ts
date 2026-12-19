@@ -82,6 +82,7 @@ export const footer = {
     { label: "MVP Development", href: "/mvp-development/" },
     { label: "Work", href: "/work/" },
     { label: "Blog", href: "/blog/" },
+    { label: "React Native Consulting", href: "/react-native-consulting/" },
     { label: "AI Apps", href: "/ai-app-development/" },
     { label: "DevOps & Cloud", href: "/devops-cloud-engineering/" },
     { label: "About", href: "/about/" },
@@ -102,6 +103,8 @@ export const footer = {
     { label: "Book a Call", href: site.calendly, calendly: true },
     { label: "App cost estimate", href: "/app-cost-calculator/" },
     { label: "Free scoping guide", href: "/app-scoping-guide/" },
+    { label: "App audit checklist", href: "/app-audit-checklist/" },
+    { label: "App budget template", href: "/app-budget-template/" },
     { label: "Email us", href: `mailto:${site.email}` },
   ],
   regions: [

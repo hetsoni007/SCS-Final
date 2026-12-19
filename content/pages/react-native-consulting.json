@@ -1,0 +1,537 @@
+{
+ "slug": "react-native-consulting",
+ "path": "/react-native-consulting/",
+ "meta": {
+  "title": "React Native Consulting Services | Audit & Rescue",
+  "description": "Senior React Native consulting: code audits, architecture reviews, app rescue and release help. Short engagements, written findings, free intro call.",
+  "keywords": "react native consulting, react native consulting services, react native consultant, react native consultancy, react native code audit, react native app rescue, hire react native consultant",
+  "robots": "index,follow,max-image-preview:large",
+  "canonical": "https://soniconsultancyservices.com/react-native-consulting/",
+  "ogTitle": "React Native Consulting Services | Soni Consultancy",
+  "ogDescription": "Audits, architecture reviews, app rescue and release help from a senior React Native engineer. Short engagements, clear written findings.",
+  "ogType": "website"
+ },
+ "h1": "Senior React Native help, without hiring a team.",
+ "breadcrumb": "Home › React Native Consulting",
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Service",
+   "name": "React Native Consulting Services",
+   "serviceType": "React Native consulting, code audit and app rescue",
+   "provider": {
+    "@type": "Organization",
+    "name": "Soni Consultancy Services",
+    "url": "https://soniconsultancyservices.com"
+   },
+   "url": "https://soniconsultancyservices.com/react-native-consulting/",
+   "description": "Senior React Native consulting: code audits, architecture reviews, app rescue and release help. Short engagements, written findings, free intro call.",
+   "areaServed": "Worldwide"
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://soniconsultancyservices.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "React Native Consulting",
+     "item": "https://soniconsultancyservices.com/react-native-consulting/"
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does a React Native consultant actually do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A consultant reviews, advises and unblocks rather than building the whole product. Typical work is a codebase audit, an architecture or upgrade plan, performance and release fixes, security and privacy review, or acting as a senior technical lead for a few weeks alongside your own developers."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When should I hire a consultant instead of a development team?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "When the problem is a decision or a blockage, not a backlog: choosing an architecture, deciding whether to rebuild, fixing a stuck release, or checking work from another vendor. If you need many features built, a development team is the better fit, and we will say so."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you take over an app built by another team?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We start with an audit of the code, infrastructure and store accounts, then give you a written plan with the options: stabilise, refactor in stages, or rebuild. Rewrites are recommended only when the evidence supports them."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does a React Native audit take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A focused audit of a typical app is usually a matter of days to a couple of weeks, depending on size and access. You get a prioritised written report with the biggest risks first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you help with React Native upgrades and the New Architecture?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We assess your dependencies, plan the upgrade path, and can pair with your developers through it. See our guide to the React Native New Architecture for what changes."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is consulting priced?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Scoped engagements are quoted as a fixed fee after a free intro call. Ongoing advisory can be agreed as a monthly retainer. Nothing is charged for the first conversation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you sign NDAs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on request, before you share any code or access."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do you only work with React Native?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "React Native and the MERN stack are our core. We also advise on the backend, cloud and CI/CD around the app. See our React Native app development and DevOps pages."
+     }
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "Organization",
+   "name": "Soni Consultancy Services",
+   "url": "https://soniconsultancyservices.com",
+   "logo": "https://soniconsultancyservices.com/favicon.svg",
+   "sameAs": [
+    "https://www.linkedin.com/in/hetsoni/",
+    "https://www.instagram.com/soni.consultancyservices/",
+    "https://www.facebook.com/soniconsultancyservices",
+    "https://medium.com/@hetsoni9398"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "cls": "page-hero",
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "React Native · Audit · Architecture · Rescue"
+    },
+    {
+     "t": "h",
+     "level": 1,
+     "html": "Senior React Native help,<br>without hiring a team.",
+     "cls": "h1"
+    },
+    {
+     "t": "p",
+     "html": "Short, focused engagements with a senior React Native engineer: a code audit, an architecture review, a rescue plan for an app that has stalled, or hands-on help to get a release out. You get written findings and a clear next step, not a long contract.",
+     "cls": "lead"
+    },
+    {
+     "t": "buttons",
+     "items": [
+      {
+       "label": "Book a free intro call →",
+       "href": "https://calendly.com/het-soni-soniconsultancyservices/introductory",
+       "variant": "primary"
+      },
+      {
+       "label": "Get the audit checklist",
+       "href": "/app-audit-checklist/",
+       "variant": "glass"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "What we help with"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "html": "Five problems we are brought in to fix.",
+     "cls": "h2"
+    },
+    {
+     "t": "grid",
+     "cls": "feat-grid",
+     "items": [
+      {
+       "cls": "glass feat",
+       "blocks": [
+        {
+         "t": "h",
+         "level": 3,
+         "html": "Codebase audit"
+        },
+        {
+         "t": "p",
+         "html": "A structured review of architecture, code quality, dependencies, security, performance and release setup, delivered as a prioritised written report."
+        }
+       ]
+      },
+      {
+       "cls": "glass feat",
+       "blocks": [
+        {
+         "t": "h",
+         "level": 3,
+         "html": "App rescue & handover"
+        },
+        {
+         "t": "p",
+         "html": "An app built by another team that has stalled or nobody understands. We assess it and give you options: stabilise, refactor in stages, or rebuild."
+        }
+       ]
+      },
+      {
+       "cls": "glass feat",
+       "blocks": [
+        {
+         "t": "h",
+         "level": 3,
+         "html": "Architecture & stack decisions"
+        },
+        {
+         "t": "p",
+         "html": "Navigation, state, data layer, offline, native modules and backend choices, reviewed before they become expensive to change. See also <a href=\"/blog/react-native-vs-flutter-2026/\">React Native vs Flutter</a> and <a href=\"/blog/kotlin-multiplatform-vs-react-native\">Kotlin Multiplatform vs React Native</a>."
+        }
+       ]
+      },
+      {
+       "cls": "glass feat",
+       "blocks": [
+        {
+         "t": "h",
+         "level": 3,
+         "html": "Upgrades & New Architecture"
+        },
+        {
+         "t": "p",
+         "html": "Planning and pairing through React Native and Expo upgrades, including the <a href=\"/blog/react-native-new-architecture-2026\">New Architecture</a> migration."
+        }
+       ]
+      },
+      {
+       "cls": "glass feat",
+       "blocks": [
+        {
+         "t": "h",
+         "level": 3,
+         "html": "Release, CI/CD & store issues"
+        },
+        {
+         "t": "p",
+         "html": "Signing, builds, store rejections and release pipelines that run from CI instead of one developer's laptop. See <a href=\"/blog/ci-cd-react-native\">CI/CD for React Native</a>."
+        }
+       ]
+      },
+      {
+       "cls": "glass feat",
+       "blocks": [
+        {
+         "t": "h",
+         "level": 3,
+         "html": "Fractional technical lead"
+        },
+        {
+         "t": "p",
+         "html": "A senior engineer working alongside your developers for a few weeks or months: reviews, mentoring and unblocking, without a full-time hire."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "How an engagement works"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "html": "Clear steps, written outcomes.",
+     "cls": "h2"
+    },
+    {
+     "t": "grid",
+     "cls": "feat-grid",
+     "items": [
+      {
+       "cls": "glass feat",
+       "blocks": [
+        {
+         "t": "h",
+         "level": 3,
+         "html": "1. Free intro call"
+        },
+        {
+         "t": "p",
+         "html": "30 minutes. You describe the problem, we tell you honestly whether you need an audit, a few weeks of help or a full build. NDA on request."
+        }
+       ]
+      },
+      {
+       "cls": "glass feat",
+       "blocks": [
+        {
+         "t": "h",
+         "level": 3,
+         "html": "2. Scoped, fixed-fee engagement"
+        },
+        {
+         "t": "p",
+         "html": "A written scope, a timeline and a fixed fee agreed before work starts. Read-only access first."
+        }
+       ]
+      },
+      {
+       "cls": "glass feat",
+       "blocks": [
+        {
+         "t": "h",
+         "level": 3,
+         "html": "3. Findings & plan"
+        },
+        {
+         "t": "p",
+         "html": "A prioritised report with the risks that matter most, the quick wins, and options with trade-offs, so you can decide with facts."
+        }
+       ]
+      },
+      {
+       "cls": "glass feat",
+       "blocks": [
+        {
+         "t": "h",
+         "level": 3,
+         "html": "4. Optional hands-on help"
+        },
+        {
+         "t": "p",
+         "html": "If you want, we fix the highest-impact items, pair with your team, or hand over a plan your own developers can run with."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "Consultant or development team?"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "html": "Pick the cheaper fit.",
+     "cls": "h2"
+    },
+    {
+     "t": "p",
+     "html": "A consultant is usually the better choice when the problem is a decision, a blockage or a second opinion. A <a href=\"/react-native-app-development/\">development team</a> is the better choice when you have a large backlog to build. Many clients start with a short audit and then decide. Read our <a href=\"/blog/react-native-consulting-services\">guide to when to hire a React Native consultant</a> or see how we price <a href=\"/blog/hire-react-native-developers\">hiring React Native developers</a>.",
+     "cls": "lead"
+    },
+    {
+     "t": "text",
+     "html": "<strong>Not sure where your app stands?</strong> Run the free <a href=\"/app-audit-checklist/\">47-point mobile app audit checklist</a> first. It takes about 30 minutes and shows you what to ask us about.",
+     "cls": "article-callout"
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "FAQ"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "html": "Common questions.",
+     "cls": "h2"
+    },
+    {
+     "t": "faq",
+     "items": [
+      {
+       "q": "What does a React Native consultant actually do?",
+       "a": "A consultant reviews, advises and unblocks rather than building the whole product. Typical work is a codebase audit, an architecture or upgrade plan, performance and release fixes, security and privacy review, or acting as a senior technical lead for a few weeks alongside your own developers."
+      },
+      {
+       "q": "When should I hire a consultant instead of a development team?",
+       "a": "When the problem is a decision or a blockage, not a backlog: choosing an architecture, deciding whether to rebuild, fixing a stuck release, or checking work from another vendor. If you need many features built, a development team is the better fit, and we will say so."
+      },
+      {
+       "q": "Can you take over an app built by another team?",
+       "a": "Yes. We start with an audit of the code, infrastructure and store accounts, then give you a written plan with the options: stabilise, refactor in stages, or rebuild. Rewrites are recommended only when the evidence supports them."
+      },
+      {
+       "q": "How long does a React Native audit take?",
+       "a": "A focused audit of a typical app is usually a matter of days to a couple of weeks, depending on size and access. You get a prioritised written report with the biggest risks first."
+      },
+      {
+       "q": "Do you help with React Native upgrades and the New Architecture?",
+       "a": "Yes. We assess your dependencies, plan the upgrade path, and can pair with your developers through it. See our guide to the React Native New Architecture for what changes."
+      },
+      {
+       "q": "How is consulting priced?",
+       "a": "Scoped engagements are quoted as a fixed fee after a free intro call. Ongoing advisory can be agreed as a monthly retainer. Nothing is charged for the first conversation."
+      },
+      {
+       "q": "Do you sign NDAs?",
+       "a": "Yes, on request, before you share any code or access."
+      },
+      {
+       "q": "Do you only work with React Native?",
+       "a": "React Native and the MERN stack are our core. We also advise on the backend, cloud and CI/CD around the app. See our React Native app development and DevOps pages."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "form",
+     "id": "leadForm",
+     "price": "Free intro call · NDA on request",
+     "fields": [
+      {
+       "name": "lbName",
+       "id": "lbName",
+       "type": "text",
+       "label": "Your name",
+       "placeholder": "Jane Doe",
+       "required": false
+      },
+      {
+       "name": "lbEmail",
+       "id": "lbEmail",
+       "type": "email",
+       "label": "Work email",
+       "placeholder": "jane@company.com",
+       "required": false
+      },
+      {
+       "name": "lbWant",
+       "id": "lbWant",
+       "type": "text",
+       "label": "What do you need help with?",
+       "placeholder": "e.g. inherited app that crashes on Android, or upgrade to the New Architecture",
+       "required": false
+      },
+      {
+       "name": "lbBudget",
+       "id": "lbBudget",
+       "type": "select",
+       "label": "Budget",
+       "required": false,
+       "options": [
+        "Select a range",
+        "Not sure yet",
+        "<$10k",
+        "$10-25k",
+        "$25-60k",
+        "$60k+"
+       ]
+      },
+      {
+       "name": "lbTime",
+       "id": "lbTime",
+       "type": "select",
+       "label": "Timeline",
+       "required": false,
+       "options": [
+        "Select a timeline",
+        "ASAP",
+        "1-3 months",
+        "3-6 months",
+        "Just exploring"
+       ]
+      },
+      {
+       "type": "checkbox",
+       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "required": false
+      }
+     ],
+     "submit": "Send →",
+     "kick": "Start here",
+     "title": "Tell us what is stuck.",
+     "sub": "A short description is plenty. You will get a straight answer on whether you need an audit, a few weeks of help or a build.",
+     "note": "Replies within one business day · no upfront fee to talk",
+     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "panel",
+     "cls": "glass",
+     "blocks": [
+      {
+       "t": "h",
+       "level": 2,
+       "html": "Get a senior<br>second opinion.",
+       "cls": "h2"
+      },
+      {
+       "t": "p",
+       "html": "A 30-minute call, an honest recommendation, and a fixed-fee scope if you want to proceed. No obligation.",
+       "cls": "lead"
+      },
+      {
+       "t": "buttons",
+       "items": [
+        {
+         "label": "Book a free intro call →",
+         "href": "https://calendly.com/het-soni-soniconsultancyservices/introductory",
+         "variant": "primary"
+        },
+        {
+         "label": "See our work",
+         "href": "/work/",
+         "variant": "glass"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

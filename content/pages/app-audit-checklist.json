@@ -1,0 +1,409 @@
+{
+ "slug": "app-audit-checklist",
+ "path": "/app-audit-checklist/",
+ "meta": {
+  "title": "Free Mobile App Audit Checklist (PDF) | Soni Consultancy",
+  "description": "Free 47-point mobile app audit checklist: security, privacy, performance, release and store readiness for React Native and MERN apps. Instant PDF download.",
+  "robots": "index,follow,max-image-preview:large",
+  "canonical": "https://soniconsultancyservices.com/app-audit-checklist/",
+  "ogTitle": "Free Mobile App Audit & Security Checklist",
+  "ogDescription": "47 checks across security, privacy, code health, performance and release. Instant PDF.",
+  "ogType": "website",
+  "keywords": "mobile app audit checklist, mobile app security checklist, react native app audit, mobile app security audit, app code review checklist"
+ },
+ "h1": "Is Your App Safe to Launch? Check It in 30 Minutes.",
+ "jsonLd": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Organization",
+   "name": "Soni Consultancy Services",
+   "url": "https://soniconsultancyservices.com",
+   "logo": "https://soniconsultancyservices.com/favicon.svg",
+   "sameAs": [
+    "https://www.linkedin.com/in/hetsoni/",
+    "https://www.instagram.com/soni.consultancyservices/",
+    "https://www.facebook.com/soniconsultancyservices",
+    "https://medium.com/@hetsoni9398"
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://soniconsultancyservices.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Mobile App Audit Checklist",
+     "item": "https://soniconsultancyservices.com/app-audit-checklist/"
+    }
+   ]
+  },
+  {
+   "@context": "https://schema.org",
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What does the mobile app audit checklist cover?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Forty-seven checks across six areas: security basics aligned to OWASP MASVS, privacy and compliance, architecture and code health, performance, release and CI/CD, and store readiness. It also includes a scoring guide and a rescue-or-rewrite rule of thumb."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this checklist only for React Native apps?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is written with React Native and MERN apps in mind, but most items apply to any iOS or Android app, including native and Flutter apps."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the checklist a security certification or penetration test?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is a practical self-review to find obvious gaps before a launch, investor review or handover. Regulated apps (fintech, health) should also be reviewed by a qualified security assessor."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I get the checklist?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fill in the short form and the PDF download appears on the page straight away. There is no waiting on an email."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you audit my app for me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. We review React Native and MERN codebases and return a prioritised written report. Book a free 30-minute call and we will tell you whether an audit, targeted fixes or a rebuild is the right next step."
+     }
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "blocks": [
+    {
+     "t": "group",
+     "cls": "scoping-grid",
+     "blocks": [
+      {
+       "t": "eyebrow",
+       "text": "FREE CHECKLIST"
+      },
+      {
+       "t": "h",
+       "level": 1,
+       "html": "Is Your App Safe to Launch? Check It in 30 Minutes."
+      },
+      {
+       "t": "p",
+       "html": "A 47-point review of security, privacy, performance and release readiness for React Native and MERN apps. Use it before a launch, an investor review, or when you inherit a codebase."
+      },
+      {
+       "t": "grid",
+       "cls": "benefit-grid",
+       "items": [
+        {
+         "cls": "benefit",
+         "blocks": [
+          {
+           "t": "h",
+           "level": 4,
+           "html": "✓ Security, aligned to OWASP MASVS"
+          },
+          {
+           "t": "p",
+           "html": "Token storage, TLS, auth, secrets in the bundle, third-party SDKs and more."
+          }
+         ]
+        },
+        {
+         "cls": "benefit",
+         "blocks": [
+          {
+           "t": "h",
+           "level": 4,
+           "html": "✓ Privacy & compliance"
+          },
+          {
+           "t": "p",
+           "html": "Store privacy labels, consent, account deletion and regional rules."
+          }
+         ]
+        },
+        {
+         "cls": "benefit",
+         "blocks": [
+          {
+           "t": "h",
+           "level": 4,
+           "html": "✓ Code health & performance"
+          },
+          {
+           "t": "p",
+           "html": "Architecture, TypeScript, lists, startup time, bundle size and tests."
+          }
+         ]
+        },
+        {
+         "cls": "benefit",
+         "blocks": [
+          {
+           "t": "h",
+           "level": 4,
+           "html": "✓ Release & store readiness"
+          },
+          {
+           "t": "p",
+           "html": "CI/CD, signing ownership, monitoring, rollbacks and review pitfalls."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "html": "<strong>No sales pitch.</strong> It is a self-review you can run yourself. If it shows gaps you want help with, we are glad to talk, but you do not need us to use it."
+      },
+      {
+       "t": "buttons",
+       "items": [
+        {
+         "label": "Get the checklist (free) →",
+         "href": "#form",
+         "variant": "primary"
+        },
+        {
+         "label": "Or book a call",
+         "href": "https://calendly.com/het-soni-soniconsultancyservices/introductory",
+         "variant": "glass"
+        }
+       ]
+      },
+      {
+       "t": "form",
+       "id": "auditChecklistForm",
+       "fields": [
+        {
+         "name": "name",
+         "id": "sgName",
+         "type": "text",
+         "label": "First name",
+         "placeholder": "James",
+         "required": true
+        },
+        {
+         "name": "email",
+         "id": "sgEmail",
+         "type": "email",
+         "label": "Work email",
+         "placeholder": "james@company.com",
+         "required": true
+        },
+        {
+         "name": "company",
+         "id": "sgCompany",
+         "type": "text",
+         "label": "Company",
+         "placeholder": "Acme Inc.",
+         "required": false
+        },
+        {
+         "name": "stage",
+         "id": "sgStage",
+         "type": "select",
+         "label": "Stage",
+         "required": false,
+         "options": [
+          "Select your stage",
+          "Just an idea",
+          "Prototype / MVP started",
+          "MVP ready, raising funds",
+          "Post-launch, scaling"
+         ]
+        }
+       ],
+       "submit": "Send me the download →",
+       "title": "Download the checklist",
+       "sub": "Instant download. No waiting on an email. 3 pages, free.",
+       "note": "No spam. By downloading you agree to our privacy policy.",
+       "success": "<strong>✓ Your checklist is ready.</strong>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "Why audit"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "html": "Most app problems are found by users, not by the team.",
+     "cls": "h2"
+    },
+    {
+     "t": "grid",
+     "items": [
+      {
+       "blocks": [
+        {
+         "t": "text",
+         "html": "❌"
+        },
+        {
+         "t": "p",
+         "html": "<strong>Launch surprises</strong> — A store rejection or a leaked key discovered the week you planned to go live."
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "text",
+         "html": "❌"
+        },
+        {
+         "t": "p",
+         "html": "<strong>Inherited code</strong> — You paid a team, they left, and nobody can tell you what state the app is really in."
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "text",
+         "html": "❌"
+        },
+        {
+         "t": "p",
+         "html": "<strong>Quiet decay</strong> — Slow screens, outdated dependencies and no monitoring until ratings start to fall."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "t": "p",
+     "html": "A short, structured review turns \"I think it is fine\" into a list you can verify and prioritise."
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "Who this is for"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "html": "Founders, CTOs and product owners.",
+     "cls": "h2"
+    },
+    {
+     "t": "p",
+     "html": "If you own an app, are about to launch one, or have taken over a codebase from another team, this checklist gives you a fast, honest picture of where you stand."
+    },
+    {
+     "t": "p",
+     "html": "It is vendor-neutral. Use it to brief your own developers, to question an agency, or to prepare for due diligence."
+    },
+    {
+     "t": "p",
+     "html": "The only people this <em>won't</em> help: if you've already built your app and it works perfectly, you probably don't need it."
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "eyebrow",
+     "text": "FAQ"
+    },
+    {
+     "t": "h",
+     "level": 2,
+     "html": "Common questions.",
+     "cls": "h2"
+    },
+    {
+     "t": "faq",
+     "items": [
+      {
+       "q": "What does the mobile app audit checklist cover?",
+       "a": "Forty-seven checks across six areas: security basics aligned to OWASP MASVS, privacy and compliance, architecture and code health, performance, release and CI/CD, and store readiness. It also includes a scoring guide and a rescue-or-rewrite rule of thumb."
+      },
+      {
+       "q": "Is this checklist only for React Native apps?",
+       "a": "It is written with React Native and MERN apps in mind, but most items apply to any iOS or Android app, including native and Flutter apps."
+      },
+      {
+       "q": "Is the checklist a security certification or penetration test?",
+       "a": "No. It is a practical self-review to find obvious gaps before a launch, investor review or handover. Regulated apps (fintech, health) should also be reviewed by a qualified security assessor."
+      },
+      {
+       "q": "How do I get the checklist?",
+       "a": "Fill in the short form and the PDF download appears on the page straight away. There is no waiting on an email."
+      },
+      {
+       "q": "Can you audit my app for me?",
+       "a": "Yes. We review React Native and MERN codebases and return a prioritised written report. Book a free 30-minute call and we will tell you whether an audit, targeted fixes or a rebuild is the right next step."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "blocks": [
+    {
+     "t": "panel",
+     "cls": "glass",
+     "blocks": [
+      {
+       "t": "h",
+       "level": 2,
+       "html": "Want a second opinion on your app?",
+       "cls": "h2"
+      },
+      {
+       "t": "p",
+       "html": "Download the checklist, or book a free call and we will tell you whether an audit, targeted fixes or a rebuild makes sense.",
+       "cls": "lead"
+      },
+      {
+       "t": "buttons",
+       "items": [
+        {
+         "label": "Get the checklist (free)",
+         "href": "#form",
+         "variant": "primary"
+        },
+        {
+         "label": "Book a Call",
+         "href": "https://calendly.com/het-soni-soniconsultancyservices/introductory",
+         "variant": "glass"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -6,6 +6,7 @@ export const pageScene: Record<string, { scene: SceneKey; props?: Record<string,
   services: { scene: "exploded" },
   "react-native-app-development": { scene: "codeSplit" },
   "mvp-development": { scene: "blocks", props: { count: 10 } },
+  "react-native-consulting": { scene: "codeSplit" },
   "ai-app-development": { scene: "neural" },
   "devops-cloud-engineering": { scene: "cloud", poster: "grid" },
   "wordpress-website-development-india": { scene: "browser" },
@@ -19,6 +20,8 @@ export const pageScene: Record<string, { scene: SceneKey; props?: Record<string,
   "react-native-app-development-dubai": { scene: "device", props: { screens: ["/assets/portfolio/ride-hailing-sim-map.webp", "/assets/portfolio/creator-marketplace-g3.webp"] }, poster: "device", screens: ["/assets/portfolio/ride-hailing-sim-map.webp"] },
   contact: { scene: "orb" },
   "app-scoping-guide": { scene: "booklet" },
+  "app-audit-checklist": { scene: "booklet" },
+  "app-budget-template": { scene: "booklet" },
   blog: { scene: "pages" },
   "devops-maturity-assessment": { scene: "cloud", poster: "grid" },
   privacy: { scene: "shield" },
@@ -27,7 +30,7 @@ export const pageScene: Record<string, { scene: SceneKey; props?: Record<string,
 
 /** Pages rendered entirely by the shared template at app/[slug]/page.tsx. */
 export const templatePages = [
-  "about", "services", "react-native-app-development", "mvp-development", "hire",
+  "about", "services", "react-native-app-development", "react-native-consulting", "mvp-development", "hire",
   "fintech-app-development", "retail-app-development", "ride-hailing-app-development", "hr-payroll-app-development",
   "react-native-app-development-usa", "react-native-app-development-uk", "react-native-app-development-dubai",
   "wordpress-website-development-india", "ai-app-development", "devops-cloud-engineering",
@@ -35,5 +38,5 @@ export const templatePages = [
 
 /** Breadcrumb labels for pages whose live version has no breadcrumb trail. */
 export const crumbLabel: Record<string, string> = {
-  work: "Work", "app-scoping-guide": "App Scoping Guide", privacy: "Privacy", blog: "Blog", contact: "Contact",
+  work: "Work", "app-scoping-guide": "App Scoping Guide", "app-audit-checklist": "Mobile App Audit Checklist", "app-budget-template": "App Budget Template", privacy: "Privacy", blog: "Blog", contact: "Contact",
 };
