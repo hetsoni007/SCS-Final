@@ -21,6 +21,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // reference copies of the live site's inline scripts (not part of the build)
     "content/legacy-scripts/**",
+    // standalone HTML prototypes served as-is from /demos (plain browser scripts, not part of the build)
+    "public/demos/**",
     "playwright-report/**",
     "lhci-reports/**",
     ".lighthouseci/**",

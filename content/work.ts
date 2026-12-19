@@ -34,6 +34,8 @@ export type CaseStudy = {
   metaDescription?: string;
   /** Embedded interactive HTML prototype (served from /public/demos). */
   demo?: { src: string; title: string; intro: string; height?: number };
+  /** The product name is public for this case, so the page omits the "names withheld under NDA" note. */
+  nameDisclosed?: boolean;
 };
 
 const P = "/assets/portfolio/";
@@ -269,13 +271,14 @@ export const cases: CaseStudy[] = [
   {
     slug: "spec-driven-architecture",
     kind: "shipped",
-    title: "Specification-Driven Architecture Workbench",
-    short: "Spec Workbench",
-    tagline: "Link architecture decisions, contracts and tests into one traceable chain",
-    eyebrow: "Enterprise · Architecture tooling · Name withheld (NDA)",
+    title: "SDA Studio",
+    nameDisclosed: true,
+    short: "SDA Studio",
+    tagline: "Specification-Driven Architecture: link decisions, contracts and tests into one traceable chain",
+    eyebrow: "Architecture tooling · Specification-Driven Architecture",
     industry: "Software architecture & engineering governance",
     status: "Built platform · interactive prototype below",
-    summary: "A web tool for Specification-Driven Architecture: author specification assets, link them into chains from requirement to verification, move them through a lifecycle, and generate the repository files a team keeps beside its code.",
+    summary: "SDA Studio is a web tool for Specification-Driven Architecture: author specification assets, link them into chains from requirement to verification, move them through a lifecycle, and generate the repository files a team keeps beside its code.",
     problem: "Architecture intent ends up scattered across documents and diagrams, so teams cannot tell which decision answers which requirement, what a change will affect, or whether the specification is healthy enough to build from.",
     solution: "A catalogue of specification asset types across eight stages, a link graph with a trace view, lifecycle states with promotion rules, a health score, impact analysis and generated repo files, with an optional AI copilot to draft and review assets.",
     result: "Every asset answers to something upstream, <strong>changes show their downstream impact</strong>, and the specification can be exported as plain files that live in version control.",
@@ -286,7 +289,7 @@ export const cases: CaseStudy[] = [
       { label: "Specifier", steps: ["Create assets from the catalogue", "Link each asset to what it answers to", "Resolve rule violations", "Promote from draft to proposed to approved"] },
       { label: "Architect / reviewer", steps: ["Open the trace graph", "Select an asset to see upstream and downstream", "Simulate a change and review the impact", "Export the generated files to the repository"] },
     ],
-    demo: { src: "/demos/spec-traceability/index.html", title: "Specification workbench prototype", intro: "Select any asset to trace its lineage, try to approve it (blockers apply), then simulate a change and watch the downstream assets get flagged for review.", height: 760 },
+    demo: { src: "/demos/sda-studio/index.html", title: "Specification workbench demo", intro: "The product's own interface, running in your browser on a sample project of 44 specification assets. Browse the eight-stage loop, edit an asset, try to approve it (the rules say what blocks it), follow the trace graph, run the checks, export the repository files, and try the copilot and the guided tours.", height: 760 },
   },
 ];
 

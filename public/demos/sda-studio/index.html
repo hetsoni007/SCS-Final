@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SDA Studio · interactive demo</title>
+<link href="css/fonts.css" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="css/site.css" rel="stylesheet">
+<link href="css/demo.css" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+<header class="top">
+<button type="button" class="brand" data-do="go" data-view="overview" aria-label="SDA Studio, go to the overview"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5.07 2"/><circle cx="12" cy="12" r="3.2" fill="var(--accent)"/></svg>SDA Studio</button>
+<input id="pname" class="pname" aria-label="Project name" spellcheck="false">
+<span id="savestate" class="savestate" role="status"></span>
+<nav class="views" id="views" aria-label="Views"></nav>
+<span class="grow"></span>
+<button type="button" id="gauge" data-do="go" data-view="overview"></button>
+<button type="button" class="search" data-do="palette"><span class="wide-only">Search or create</span><span class="narrow-only">Search</span> <kbd>Ctrl K</kbd></button>
+<button type="button" class="primary" data-do="create">New</button>
+<button type="button" id="aibtn" data-do="ai">Copilot</button>
+<button type="button" id="tourbtn" data-do="tours">Tours</button>
+<button type="button" data-do="theme" aria-label="Switch between light and dark" title="Light or dark">◐</button>
+</header>
+<nav class="rail" id="rail" aria-label="The eight-stage loop"></nav>
+<div class="work">
+<aside id="lib" aria-label="Asset library"><div class="libhead"><div class="seg wide" id="groupseg" role="group" aria-label="Group assets by"></div><input id="libfilter" type="search" placeholder="Filter by ID, title or type" aria-label="Filter assets"></div><div id="liblist"></div><div class="libfoot"><label class="tl" for="projsel">Project</label><select id="projsel"></select><div class="projbtns"><button type="button" class="small" data-do="blank">New blank</button><button type="button" class="small" data-do="sample">Add sample</button></div></div></aside>
+<main id="main"><p class="muted">Loading SDA Studio…</p></main>
+</div>
+</div>
+<div class="demochip" role="note"><b>Interactive demo</b> · sample project, runs in your browser, resets on reload · <a href="/work/spec-driven-architecture/">Back to the case study</a></div>
+<div id="scrim"></div>
+<aside id="copilot" aria-label="AI copilot"></aside>
+<div id="palette"></div>
+<div id="tourmenu"></div>
+<div id="tour"></div>
+<div id="toast" role="status"></div>
+<script src="js/mock-data.js"></script>
+<script src="js/mock-domain.js"></script>
+<script src="js/mock-files.js"></script>
+<script src="js/mock-copilot.js"></script>
+<script src="js/mock-server.js"></script>
+<script src="js/api.js"></script>
+<script src="js/core.js"></script>
+<script src="js/diagrams.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/copilot.js"></script>
+<script src="js/tours.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

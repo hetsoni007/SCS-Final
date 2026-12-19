@@ -111,7 +111,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
       <section className="section !pt-0"><div className="wrap">
         <h2 className="eyebrow">Tech stack</h2>
         <ul className="mt-5 flex flex-wrap gap-2">{c.stack.map((s) => <li key={s} className="chip !px-5 !py-2.5 !text-[14px]">{s}</li>)}</ul>
-        <p className="dim mt-6">Product names are withheld under client NDAs. {c.kind === "concept" ? "This is a design concept, not a shipped product." : "The problems, solutions, metrics, tech stacks and screens shown are real."}{c.industryPage && <> See also: <Link href={c.industryPage} className="underline underline-offset-4 hover:text-hi">related industry page</Link>.</>}</p>
+        <p className="dim mt-6">{c.nameDisclosed ? "" : "Product names are withheld under client NDAs. "}{c.kind === "concept" ? "This is a design concept, not a shipped product." : "The problems, solutions, metrics, tech stacks and screens shown are real."}{c.industryPage && <> See also: <Link href={c.industryPage} className="underline underline-offset-4 hover:text-hi">related industry page</Link>.</>}</p>
       </div></section>
 
       <section className="pb-10"><div className="wrap">
