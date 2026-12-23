@@ -26,7 +26,7 @@ export const prefs = {
   setReduced(v: boolean) { set("scs-motion", v ? "reduce" : "full"); document.documentElement.dataset.motion = v ? "reduce" : "full"; emit(); },
   toggleTheme() { const n = prefs.theme() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; set("scs-theme", n); emit(); },
   setConsent(c: Consent) {
-    set(CONSENT_KEY, c);
+    const pixelAlreadyLoaded = typeof window.fbq === "function"; set(CONSENT_KEY, c); if(c==="granted")window.dispatchEvent(new Event("scs-analytics-granted")); if(c==="denied"){try{sessionStorage.removeItem("scs_attr")}catch{}}
     // Consent Mode: tell Google Tag Manager straight away, before anything that loads on consent runs
     const w = window as { gtag?: (...a: unknown[]) => void; dataLayer?: unknown[]; fbq?: (...a: unknown[]) => void };
     w.gtag?.("consent", "update", { analytics_storage: c });
@@ -34,7 +34,7 @@ export const prefs = {
     if (c === "granted") w.dataLayer?.push({ event: "analytics_consent_granted" });
     // Meta Pixel consent mode: grant (and count this page, which was held back) or revoke
     w.fbq?.("consent", c === "granted" ? "grant" : "revoke");
-    if (c === "granted") w.fbq?.("track", "PageView");
+    if (c === "granted" && pixelAlreadyLoaded) w.fbq?.("track", "PageView");
     emit();
   },
 };

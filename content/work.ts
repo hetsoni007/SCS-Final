@@ -54,9 +54,9 @@ export const cases: CaseStudy[] = [
     summary: "Attendance & salary ledger system — real-time attendance, automated payroll and centralised records across Company, Branch and Staff roles.",
     problem: "Manual spreadsheets caused <strong>15–20% payroll errors</strong>, delayed slips and zero branch-level visibility.",
     solution: "Biometric & GPS attendance, customizable payroll rules per branch, real-time irregularity alerts, detailed salary breakdowns.",
-    result: "<strong>40% less</strong> payroll processing time and accurate, transparent pay every cycle.",
+    result: "Reported outcome: <strong>40% reduction in payroll processing time</strong>. The measurement period was not supplied.",
     metrics: [
-      { num: "40%", lbl: "Faster payroll", count: 40, suffix: "%" },
+      { num: "40%", lbl: "Reduction in payroll processing time", count: 40, suffix: "%" },
       { num: "3", lbl: "User roles", count: 3 },
       { num: "2", lbl: "Stores live", count: 2 },
     ],
@@ -74,7 +74,7 @@ export const cases: CaseStudy[] = [
     kind: "live",
     title: "Creator–Venue Marketplace",
     short: "Creator Marketplace",
-    tagline: "Influencer × venues · +35% installs",
+    tagline: "Creator campaigns for local venues",
     eyebrow: "Creator Marketplace · 24 weeks · Name withheld (NDA)",
     industry: "Influencer marketing / creator economy",
     duration: "24 weeks",
@@ -82,11 +82,8 @@ export const cases: CaseStudy[] = [
     summary: "An influencer-to-venue collaboration platform — slot booking, in-app content sharing, chat and a points & rewards engine that keeps both sides engaged.",
     problem: "Influencer–venue deals were fragmented: no clean way to book slots, communicate, or reward engagement.",
     solution: "Dynamic real-time slot booking, content upload with status sharing, automated chat templates and a loyalty points system.",
-    result: "A <strong>35% lift in downloads</strong> and a <strong>20% rise in venue bookings</strong> driven by authentic creator content.",
+    result: "Venues can manage creator partnerships and bookings in a single workflow.",
     metrics: [
-      { num: "+35%", lbl: "Downloads", count: 35, prefix: "+", suffix: "%" },
-      { num: "+20%", lbl: "Bookings", count: 20, prefix: "+", suffix: "%" },
-      { num: "4.x", lbl: "App Store" },
     ],
     stack: ["React Native", "Chat", "Rewards", "Maps"],
     shots: [
@@ -101,7 +98,7 @@ export const cases: CaseStudy[] = [
   {
     slug: "retail-ops",
     kind: "live",
-    title: "Retail Operations Platform",
+    title: "Retail Chain Management & Learning Platform",
     short: "Retail Operations",
     tagline: "Retail chain ops · LMS + analytics",
     eyebrow: "Retail SaaS · 32 weeks · Name withheld (NDA)",
@@ -158,14 +155,14 @@ export const cases: CaseStudy[] = [
   {
     slug: "store-ops",
     kind: "live",
-    title: "Retail Operations Platform",
+    title: "Digital Store Inspection & Workforce Management App",
     seoTitle: "Store Operations App",
     short: "Store Operations",
     tagline: "Digital checklists, forms, staff monitoring & training",
     eyebrow: "Retail Operations · Name withheld (NDA)",
     industry: "Retail operations",
     status: "Live on the App Store & Google Play",
-    summary: "Operations platform for retail teams: digital checklists, forms, staff monitoring and training.",
+    summary: "Store teams can complete inspection checklists and submit digital forms alongside their training tasks.", problem: "Retail managers need a consistent way to review store checks and staff training.", solution: "A React Native app brings forms, checklists and workforce monitoring into one workflow backed by a MERN platform.", result: "Managers can review staff activity and teams can access training in the same product. The client name and screens are withheld.",
     metrics: [],
     stack: ["React Native", "MongoDB", "Express.js", "React", "Node.js"],
     shots: [],
@@ -308,7 +305,7 @@ export const rnTimedAppCount = rnTimedApps.length;
 /** Sum of the recorded build durations of those apps (each `duration` is "N weeks"). */
 export const rnStoreAppWeeks = rnStoreApps.reduce((sum, c) => sum + (parseInt(c.duration ?? "", 10) || 0), 0);
 /** The owner's own figure: web, enterprise and mobile projects. Never use it as a claim about store apps. */
-export const projectsDelivered = "10+";
+export const projectsDelivered = String(cases.length);
 
 export const workStats = [
   { num: String(storeAppCount), lbl: "Apps live in the app stores", count: storeAppCount },

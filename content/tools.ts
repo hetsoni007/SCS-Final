@@ -4,8 +4,12 @@
  */
 
 /* ───────────── App cost calculator (/app-cost-calculator/) ───────────── */
+// Draft USD floors. Delivery ranges exclude store review and external approvals.
+export const pricing = { wordpress:500, web:1500, feature:1000, lean:2500, ai:3500 } as const;
+export const delivery = { wordpress:"2–4 weeks", feature:"2–6 weeks", lean:"8–10 weeks", standard:"10–16 weeks", advanced:"16–24 weeks", enterprise:"24–32+ weeks" } as const;
+export const usd = (amount:number) => "USD $" + amount.toLocaleString("en-US");
 export const appCalc = {
-  /** Indicative blended $/week (about $9–$15 an hour): the studio's own low-cost pricing, set 2026-10-04. */
+  /** Indicative blended $/week: the studio's own low-cost pricing, set 2026-10-04. */
   rateLo: 360,
   rateHi: 600,
   minWeeks: 3,
@@ -41,7 +45,7 @@ export const appCalc = {
     { value: "mern", label: "Custom MERN API", add: 3, hint: "+3" },
     { value: "realtime", label: "Realtime + scale", add: 5, hint: "+5" },
   ],
-  team: "Het + dedicated engineers",
+  team: "Product consultant and engineers",
   pricingModel: "Fixed-price",
   submit: "Email me the breakdown →",
   gateNote: "We'll send a detailed scope breakdown and reply within one business day. No spam.",
@@ -54,10 +58,14 @@ export const appCalcDefault: AppCalcConfig = { platform: 0, stage: 0, features: 
 /** weeks = round((base + Σfeatures + backend) × platform × design), min 3; cost = weeks × rate, rounded to $500. */
 export function estimateApp(c: AppCalcConfig) {
   const feat = appCalc.features.reduce((s, f, i) => s + (c.features[i] ? f.weeks : 0), 0);
-  let weeks = Math.round((appCalc.stages[c.stage].base + feat + appCalc.backends[c.backend].add) * appCalc.platforms[c.platform].mult * appCalc.designs[c.design].mult);
-  if (weeks < appCalc.minWeeks) weeks = appCalc.minWeeks;
-  const lo = Math.round((weeks * appCalc.rateLo) / 500) * 500, hi = Math.round((weeks * appCalc.rateHi) / 500) * 500;
-  return { weeks, lo, hi };
+  const pick = <T,>(list:T[], index:number) => list[index] ?? list[0];
+  const stage = pick(appCalc.stages,c.stage);
+  const weeks = Math.max(appCalc.minWeeks,Math.round((stage.base+feat+pick(appCalc.backends,c.backend).add)*pick(appCalc.platforms,c.platform).mult*pick(appCalc.designs,c.design).mult));
+  const floor = c.features[6] ? pricing.ai : pricing.lean;
+  const amount = (rate:number) => Math.max(floor,Math.round(weeks*rate/500)*500);
+  const custom = stage.value==="scale" || weeks>16;
+  const schedule = stage.value==="scale" || weeks>24 ? delivery.enterprise : weeks>16 ? delivery.advanced : weeks>10 || stage.value==="ready" ? delivery.standard : delivery.lean;
+  return {weeks,lo:amount(appCalc.rateLo),hi:amount(appCalc.rateHi),custom,schedule};
 }
 export const fmtK = (n: number) => `$${Math.round(n / 100) / 10}k`; // one decimal when needed: $2.5k, $4k
 
@@ -82,6 +90,7 @@ export const cloudCalc = {
   disclaimer: "Estimates are indicative, based on typical optimisation outcomes for the items you selected — not a guarantee. Your exact savings are confirmed by a short, fixed-scope cloud cost audit.",
 };
 export function estimateCloud(spend: number, picked: boolean[]) {
+  spend = Number.isFinite(spend) ? Math.max(0,Math.min(spend,Number.MAX_SAFE_INTEGER/1200)) : 0;
   let lo = 0, hi = 0;
   cloudCalc.waste.forEach((w, i) => { if (picked[i]) { lo += w.lo; hi += w.hi; } });
   lo = Math.min(lo, cloudCalc.capLo); hi = Math.min(hi, cloudCalc.capHi);

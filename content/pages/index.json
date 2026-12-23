@@ -2,8 +2,8 @@
  "slug": "index",
  "path": "/",
  "meta": {
-  "title": "React Native & AI App Development Company | Soni Consultancy",
-  "description": "React Native, MERN & AI app development for founders. Senior engineers, fixed-price proposals in 48 hours, apps live on both stores. Book a free scoping call.",
+  "title": "Website, Mobile App & AI Development | Soni Consultancy",
+  "description": "Plan a website, mobile MVP or AI product with Soni Consultancy Services in Ahmedabad. Explore our work and request a free project estimate.",
   "keywords": "React Native app development, cross-platform mobile app development, AI app development, MERN stack development, hire React Native developers, custom mobile app development, iOS Android app development",
   "robots": "index,follow,max-image-preview:large",
   "canonical": "https://soniconsultancyservices.com",
@@ -11,7 +11,7 @@
   "ogDescription": "Cross-platform mobile apps with AI built in. Live on the App Store & Play Store. Ship in weeks.",
   "ogType": "website"
  },
- "h1": "Build iOS & Android MVPs from 8 weeks.",
+ "h1": "Turn Your Business Idea Into a Working Digital Product.",
  "jsonLd": [
   {
    "@context": "https://schema.org",
@@ -42,7 +42,7 @@
    "@type": "LocalBusiness",
    "name": "Soni Consultancy Services",
    "url": "https://soniconsultancyservices.com",
-   "description": "React Native and MERN stack app development company. Build iOS and Android MVPs from 8 weeks with fixed pricing.",
+   "description": "React Native and MERN stack app development company. Build iOS and Android MVPs in an estimated 8–10 weeks with fixed pricing.",
    "serviceType": [
     "Mobile App Development",
     "React Native Development",
@@ -88,7 +88,7 @@
     {
      "t": "h",
      "level": 1,
-     "html": "Build iOS &amp; Android MVPs from<br>8 weeks.",
+     "html": "Build iOS &amp; Android MVPs in<br>8–10 weeks.",
      "cls": "display"
     },
     {
@@ -168,8 +168,8 @@
        "blocks": [
         {
          "t": "metric",
-         "num": "30+",
-         "lbl": "Countries served"
+         "num": "6",
+         "lbl": "Primary markets"
         }
        ]
       }
@@ -348,7 +348,7 @@
         },
         {
          "t": "p",
-         "html": "Influencer × venues · +35% installs",
+         "html": "Creator and venue bookings",
          "cls": "dim"
         }
        ]
@@ -418,7 +418,7 @@
     {
      "t": "h",
      "level": 2,
-     "html": "Less risk. Faster ship.<br>Senior hands only.",
+     "html": "Reduce Risk and Launch Faster<br>Experienced engineers from day one.",
      "cls": "h2"
     },
     {
@@ -436,7 +436,7 @@
         },
         {
          "t": "p",
-         "html": "A focused MVP on both stores from 8 weeks. You see working software every week — no black box.",
+         "html": "A focused MVP on both stores in an estimated 8–10 weeks. You see working software every week — no black box.",
          "cls": "muted"
         }
        ]
@@ -495,7 +495,7 @@
       {
        "t": "h",
        "level": 2,
-       "html": "Het Soni — Founder &amp; Lead Engineer",
+       "html": "Het Soni — Founder &amp; Product Consultant",
        "cls": "h3"
       },
       {
@@ -601,14 +601,14 @@
       },
       {
        "t": "p",
-       "html": "30 minutes with a senior engineer. We'll tell you what it takes to build, what it costs, and whether we're the right team. No pitch, no obligation.",
+       "html": "A free discovery call with our team. We'll tell you what it takes to build, what it costs, and whether we're the right team. No pitch, no obligation.",
        "cls": "lead"
       },
       {
        "t": "buttons",
        "items": [
         {
-         "label": "Book Your Free Call →",
+         "label": "Book a Free Discovery Call →",
          "href": "https://calendly.com/het-soni-soniconsultancyservices/introductory",
          "variant": "primary"
         },
@@ -621,7 +621,7 @@
       },
       {
        "t": "p",
-       "html": "You own all code &amp; IP · NDA on request · Free intro call, no upfront fee · Fixed scope &amp; price up front",
+       "html": "You own all code &amp; IP · NDA on request · Free initial consultation · Fixed scope &amp; price up front",
        "cls": "dim"
       },
       {

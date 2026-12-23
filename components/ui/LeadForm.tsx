@@ -24,14 +24,13 @@ const rules = (f: FieldDef) =>
  * Success replaces the form in place (no reload) and is announced via aria-live.
  */
 export default function LeadForm({
-  kind, fields, submit = "Send →", note, consent, success, extra, onSuccess, className = "", successSlot, alwaysSucceed = false,
+  kind, fields, submit = "Send →", note, consent, success, extra, onSuccess, className = "", successSlot,
 }: {
   kind: LeadInput["kind"]; fields: FieldDef[]; submit?: string; note?: string; consent?: string; success?: string;
   /** extra key/values merged into the payload (e.g. calculator config) — may be a getter */
   extra?: Record<string, string> | (() => Record<string, string>);
   onSuccess?: (values: Record<string, string>) => void; className?: string; successSlot?: ReactNode;
-  /** reveal the success state even if delivery fails (used for the instant guide download) */
-  alwaysSucceed?: boolean;
+
 }) {
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<Record<string, string | boolean>>({ mode: "onBlur" });
   const [done, setDone] = useState(false);
@@ -52,16 +51,16 @@ export default function LeadForm({
     const token = form.current?.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]')?.value;
     if (TURNSTILE && !token) { setError("Please complete the verification check above, then send again."); return; }
     const res = await submitLead({ kind, email, name, fields: { ...values, ...ex }, page: location.pathname, attribution: getAttribution(), hp: hp.current?.value || undefined, turnstile: token }).catch(() => ({ ok: false as const, error: "Network error. Please try again." }));
-    if (!res.ok && !alwaysSucceed) {
+    if (!res.ok) { track("form_submission_failed",{form:kind});
       (window as { turnstile?: { reset: () => void } }).turnstile?.reset(); // a token can only be verified once
       setError(res.error);
       return;
     }
     track("form_submit", { form: kind });
-    if (res.ok) track("generate_lead", { form: kind, page_path: location.pathname });
+    track("generate_lead", { form: kind, page_path: location.pathname });
     setDone(true);
     onSuccess?.(values);
-  })(ev);
+  },()=>track("form_validation_error",{form:kind}))(ev);
 
   if (done) {
     return (
@@ -94,7 +93,7 @@ export default function LeadForm({
         <div className="sm:col-span-2">
           <label className="flex cursor-pointer items-start gap-3 text-[13.5px] leading-relaxed text-mid">
             <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent)]" aria-invalid={!!err.consent} {...register("consent", { validate: (v) => v === true || "Please tick the box so we can reply" })} />
-            <span className="rich">{parseInline(consent.replace(/\bPrivacy\b\.?$/, '<a href="/privacy/">Privacy</a>.'))}</span>
+            <span className="rich">{parseInline(consent.replace(/\bPrivacy(?: Policy)?\.?$/, '<a href="/privacy/">Privacy Policy</a>.'))}</span>
           </label>
           {err.consent && <p role="alert" className="mt-1.5 text-[13px] text-danger">{err.consent.message}</p>}
         </div>

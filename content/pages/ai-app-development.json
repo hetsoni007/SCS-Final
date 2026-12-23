@@ -596,7 +596,7 @@
       },
       {
        "t": "p",
-       "html": "30 minutes with a senior engineer who ships AI for a living. We'll tell you honestly whether AI is the right call — and what it takes.",
+       "html": "A free discovery call with our team. We'll tell you honestly whether AI is the right call — and what it takes.",
        "cls": "lead"
       },
       {
@@ -697,7 +697,7 @@
     {
      "t": "form",
      "id": "leadForm",
-   "price": "AI features from $1,000 · AI-powered MVP apps from $3,500",
+   "price": "AI features from {{price:feature}} · AI-powered MVP apps from {{price:ai}}",
      "fields": [
       {
        "name": "lbName",
@@ -754,7 +754,7 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
@@ -763,7 +763,7 @@
      "title": "Scope your AI feature.",
      "sub": "Describe the feature in one line. We’ll tell you honestly whether AI is the right tool for it — including when it isn’t.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]

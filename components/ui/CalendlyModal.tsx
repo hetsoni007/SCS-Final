@@ -26,7 +26,7 @@ export default function CalendlyModal({ open, onClose }: { open: boolean; onClos
     <div className="fixed inset-0 z-[160] grid place-items-center bg-black/70 p-3 backdrop-blur-md" onClick={onClose}>
       <div ref={ref} role="dialog" aria-modal="true" aria-label="Book a call with Het Soni" className="glass relative h-[min(760px,92vh)] w-full max-w-[980px] overflow-hidden !bg-bg-1" onClick={(e) => e.stopPropagation()} data-lenis-prevent>
         <div className="flex h-14 items-center justify-between border-b border-line px-5">
-          <p className="text-[14px] text-mid"><span className="text-hi">Book Your Free Call</span> · 30 minutes with a senior engineer</p>
+          <p className="text-[14px] text-mid"><span className="text-hi">Book a Free Discovery Call</span></p>
           <button onClick={onClose} aria-label="Close booking dialog" className="grid h-9 w-9 place-items-center rounded-full border border-line hover:bg-white/5"><X size={16} /></button>
         </div>
         {blocked ? <CalendlyBlocked className="h-[calc(100%-56px)]" /> : (

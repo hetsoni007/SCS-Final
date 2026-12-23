@@ -515,7 +515,7 @@
         {
          "t": "form",
          "id": "wpForm",
-   "price": "WordPress websites from $500",
+   "price": "WordPress websites from {{price:wordpress}}",
          "fields": [
           {
            "name": "wpName",

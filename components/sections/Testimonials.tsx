@@ -16,10 +16,10 @@ export default function Testimonials() {
       <div className="wrap grid items-center gap-12 lg:grid-cols-2">
         <div>
           <p className="eyebrow" data-reveal>What people say</p>
-          <h2 id="t-h" className="h2 mt-4" data-reveal>Trusted by clients<br />and collaborators.</h2>
+          <h2 id="t-h" className="h2 mt-4" data-reveal>Professional<br />recommendations</h2>
           <a href="https://www.goodfirms.co/company/soni-consultancy-services" target="_blank" rel="noopener" className="glass mt-8 inline-flex items-center gap-4 p-4 pr-6 [perspective:600px]" data-reveal>
             <span className="font-display grid h-16 w-16 place-items-center rounded-2xl text-[22px] font-bold text-on-accent" style={{ background: "var(--grad)", transform: "rotateY(-18deg) rotateX(8deg)", boxShadow: "8px 10px 0 rgba(201,162,75,.35)" }}>5.0</span>
-            <span><span className="block text-[15px] text-hi">GoodFirms · ★★★★★</span><span className="dim">Verified client review · read it on GoodFirms ↗</span></span>
+            <span><span className="block text-[15px] text-hi">GoodFirms · ★★★★★</span><span className="dim">1 review · read it on GoodFirms ↗</span></span>
           </a>
           <div className="mt-8 flex gap-2">
             <button onClick={() => next(-1)} aria-label="Previous testimonial" className="grid h-12 w-12 place-items-center rounded-full border border-line-strong hover:bg-white/10"><ChevronLeft size={20} /></button>
@@ -37,7 +37,7 @@ export default function Testimonials() {
                 onPointerUp={() => { if (!dragging) return; setDragging(false); if (Math.abs(dx) > 90) next(1); setDx(0); }}
                 onPointerCancel={() => { setDragging(false); setDx(0); }}>
                 <figure className="flex h-full flex-col justify-between">
-                  <blockquote className="text-[19px] leading-relaxed text-hi">{t.rating && <span className="mb-3 block text-accent-3" aria-label={`${t.rating} out of 5`}>★★★★★ <b>{t.rating}</b></span>}<Rich html={t.html} /></blockquote>
+                  <blockquote className="text-[19px] leading-relaxed text-hi"><Rich html={t.html} /></blockquote>
                   <figcaption className="mt-6 flex items-center gap-3">
                     <span className="grid h-11 w-11 place-items-center rounded-full bg-bg-2 font-semibold text-accent-2" aria-hidden>{t.initials}</span>
                     <span><span className="block text-[15px] text-hi">{t.name}</span><span className="dim">{t.role} · {t.source}</span></span>

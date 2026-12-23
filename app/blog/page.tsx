@@ -31,7 +31,7 @@ export default function BlogIndex() {
         </div>
       </section>
       {form && <section className="section"><div className="wrap"><RenderForm b={form} /></div></section>}
-      <CtaBand title="Got a product idea?<br>Let's talk this week." lead="A free 30-minute call with a senior engineer — no pitch, no obligation." primary={{ label: "Book a Free Call →", href: site.calendly }} secondary={{ label: "See our work", href: "/work/" }} />
+      <CtaBand title="Got a product idea?<br>Let's talk this week." lead="A free discovery call — no pitch, no obligation." primary={{ label: "Book a Free Call →", href: site.calendly }} secondary={{ label: "See our work", href: "/work/" }} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog/" }])} />
     </>
   );

@@ -7,7 +7,7 @@ import { site } from "@/content/site";
  * The old site posted the same shape to the same endpoint.
  *
  * NEXT_PUBLIC_LEAD_ENDPOINT is read at build time. When it is empty (local dev, tests, previews)
- * nothing is sent: the submission is accepted and logged, so tests can never create a real lead.
+ * nothing is sent: the form stays open with a recovery message, so tests can never create a real lead.
  * The AWS deploy script refuses to ship a build that does not contain the endpoint.
  */
 export type LeadKind = "lead" | "contact" | "calculator" | "guide" | "newsletter" | "wordpress" | "cloud-calculator" | "devops-assessment";
@@ -28,8 +28,7 @@ const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const clip = (s: unknown, n: number) => String(s ?? "").slice(0, n);
 
 export async function submitLead(input: LeadInput): Promise<LeadResult> {
-  // A filled honeypot is treated as success so bots get no signal.
-  if (input.hp) return { ok: true };
+  if (input.hp) return { ok:false, error:"Please reload the form and try again." };
   const email = clip(input.email, 200).trim();
   if (!EMAIL.test(email)) return { ok: false, error: "Please check the form and try again." };
 
@@ -40,8 +39,7 @@ export async function submitLead(input: LeadInput): Promise<LeadResult> {
   const payload = { kind: input.kind, name: clip(input.name, 200).trim(), email, ...fields, page: clip(input.page, 300), ...attribution, ...(input.turnstile ? { turnstile_token: clip(input.turnstile, 2100) } : {}) };
 
   if (!ENDPOINT) {
-    console.info("[lead] dry run (NEXT_PUBLIC_LEAD_ENDPOINT is empty):", payload.kind);
-    return { ok: true };
+    return { ok:false, error:"Sending is unavailable. Please contact us by email." };
   }
   try {
     const res = await fetch(ENDPOINT, {

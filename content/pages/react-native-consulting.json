@@ -296,7 +296,7 @@
         },
         {
          "t": "p",
-         "html": "30 minutes. You describe the problem, we tell you honestly whether you need an audit, a few weeks of help or a full build. NDA on request."
+         "html": "You describe the problem, we tell you honestly whether you need an audit, a few weeks of help or a full build. NDA on request."
         }
        ]
       },
@@ -483,7 +483,7 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
@@ -492,7 +492,7 @@
      "title": "Tell us what is stuck.",
      "sub": "A short description is plenty. You will get a straight answer on whether you need an audit, a few weeks of help or a build.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]
@@ -511,7 +511,7 @@
       },
       {
        "t": "p",
-       "html": "A 30-minute call, an honest recommendation, and a fixed-fee scope if you want to proceed. No obligation.",
+       "html": "A discovery call, an honest recommendation, and a fixed-fee scope if you want to proceed. No obligation.",
        "cls": "lead"
       },
       {

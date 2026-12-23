@@ -165,16 +165,16 @@
        "t": "chips",
        "items": [
         {
-         "label": "AWS Certified"
+         "label": "AWS"
         },
         {
-         "label": "Azure Solutions Architect Expert"
+         "label": "Azure"
         },
         {
-         "label": "TOGAF 9"
+         "label": "Cloud architecture"
         },
         {
-         "label": "15+ yrs · fintech · healthcare · enterprise"
+         "label": "Fintech · healthcare · enterprise"
         }
        ]
       }
@@ -831,7 +831,7 @@
       },
       {
        "t": "p",
-       "html": "A free 30-minute call — we'll find the one change that moves the needle most for your stack."
+       "html": "A free discovery call — we'll find the one change that moves the needle most for your stack."
       },
       {
        "t": "buttons",
@@ -1428,7 +1428,7 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
@@ -1437,7 +1437,7 @@
      "title": "Tell us about your infrastructure.",
      "sub": "Migration, CI/CD or a cloud bill that keeps climbing — tell us the problem and we’ll tell you the fix.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]
@@ -1456,7 +1456,7 @@
       },
       {
        "t": "p",
-       "html": "A 30-minute call to find your highest-leverage win — then a fixed-price plan within 48 hours. NDA on request.",
+       "html": "A discovery call to find your highest-leverage win — then a fixed-price plan within 48 hours. NDA on request.",
        "cls": "lead"
       },
       {

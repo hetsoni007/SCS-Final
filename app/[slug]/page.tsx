@@ -1,3 +1,6 @@
+import Link from "next/link";
+import {offers} from "@/content/offers";
+import OfferPage,{Planning} from "@/components/sections/OfferPage";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import PageView from "@/components/sections/PageView";
@@ -10,11 +13,11 @@ import { templatePages } from "@/content/page-config";
 import { findBlock, getPage, pageMetadata, type Block, type PageContent } from "@/lib/content";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => templatePages.map((slug) => ({ slug }));
+export const generateStaticParams = () => [...templatePages,...offers.map(o=>o.slug)].map((slug) => ({ slug }));
 
 export async function generateMetadata({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
-  if (!templatePages.includes(slug)) return {};
+  const offer=offers.find(o=>o.slug===slug); if(offer)return pageMetadata({title:offer.title+" | Soni Consultancy Services",description:offer.problem+" "+offer.scope},"/"+slug+"/"); if (!templatePages.includes(slug)) return {};
   const page = getPage(slug);
   return pageMetadata(page.meta, page.path);
 }
@@ -98,7 +101,7 @@ function extras(slug: string, page: PageContent): { replace?: Record<number, Rea
 
 export default async function Page({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
-  if (!templatePages.includes(slug)) notFound();
+  const offer=offers.find(o=>o.slug===slug);if(offer)return <OfferPage offer={offer}/>; if (!templatePages.includes(slug)) notFound();
   const page = getPage(slug);
-  return <PageView page={page} {...extras(slug, page)} />;
+  return <><PageView page={page} {...extras(slug, page)} />{slug==="services"?<Planning directory/>:slug!=="about"?<div className="wrap pb-16"><Link href="/services/#planning" className="btn btn-glass">Compare project scopes, prices and timelines →</Link></div>:null}</>;
 }

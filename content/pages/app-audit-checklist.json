@@ -85,7 +85,7 @@
      "name": "Can you audit my app for me?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. We review React Native and MERN codebases and return a prioritised written report. Book a free 30-minute call and we will tell you whether an audit, targeted fixes or a rebuild is the right next step."
+      "text": "Yes. We review React Native and MERN codebases and return a prioritised written report. Book a free discovery call and we will tell you whether an audit, targeted fixes or a rebuild is the right next step."
      }
     }
    ]
@@ -363,7 +363,7 @@
       },
       {
        "q": "Can you audit my app for me?",
-       "a": "Yes. We review React Native and MERN codebases and return a prioritised written report. Book a free 30-minute call and we will tell you whether an audit, targeted fixes or a rebuild is the right next step."
+       "a": "Yes. We review React Native and MERN codebases and return a prioritised written report. Book a free discovery call and we will tell you whether an audit, targeted fixes or a rebuild is the right next step."
       }
      ]
     }

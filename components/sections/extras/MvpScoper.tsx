@@ -24,7 +24,7 @@ export default function MvpScoper() {
         <div className="glass p-6 md:p-8" data-reveal>
           <p className="eyebrow">Try it</p>
           <h2 id="scoper-h" className="h3 mt-3 !text-[clamp(24px,3vw,36px)]">Sort a feature list into Core, Supporting and Later.</h2>
-          <p className="muted mt-2 max-w-[70ch] text-[15.5px]">Drag a block between bins, or use the arrows. The readout uses the same indicative week weights as the <Link href="/app-cost-calculator/" className="text-accent-2 underline underline-offset-4">cost calculator</Link> — it is an illustration of how scope moves a timeline, not a quote.</p>
+          <p className="muted mt-2 max-w-[70ch] text-[15.5px]">Drag a block between bins, or use the arrows. The readout uses the same indicative week weights as the <Link href="/app-cost-calculator/" className="text-accent-2 underline underline-offset-4">cost calculator</Link> — it is an illustration of how scope affects effort. Allow 8–10 weeks for lean MVP delivery plus store review, not a quote.</p>
           <div className="relative mt-6">
             <ViewSlot scene="blocksPhysics" props={{ state, count: feats.length }} interactive className={`aspect-[16/8] w-full touch-pan-y rounded-2xl border border-line bg-bg-0/40 max-md:aspect-[4/3] ${hover >= 0 ? "cursor-grab" : ""}`} poster={<Poster kind="grid" />} />
             <div className="pointer-events-none absolute inset-x-0 top-3 grid grid-cols-3 text-center" aria-hidden>{TIERS.map((t) => <span key={t} className="mono text-[11px] uppercase tracking-widest text-mid">{t}</span>)}</div>
@@ -50,7 +50,7 @@ export default function MvpScoper() {
             ))}
           </div>
           <p className="mt-5 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-[15px]" aria-live="polite">
-            <span>First release (Core + Supporting): <b className="font-display text-[24px] text-hi">~{first} weeks</b></span>
+            <span>Engineering effort (core + supporting): <b className="font-display text-[24px] text-hi">~{first} weeks</b></span>
             <span className="muted">Core only: ~{coreOnly} weeks</span>
             <span className="muted">Deferred to Later: {weeks(2)} weeks of work</span>
           </p>

@@ -69,20 +69,20 @@ export function AppCostCalculator() {
   const est = useMemo(() => estimateApp(c), [c]);
   const scene = useRef<{ features: boolean[]; weeks: number }>({ features: appCalcDefault.features, weeks: 0 });
   useEffect(() => { scene.current.features = c.features; scene.current.weeks = est.weeks; }, [c.features, est.weeks]);
-  const first = useRef(true), completed = useRef(false);
+  const first = useRef(appCalcDefault), completed = useRef(false);
   useEffect(() => {
-    if (first.current) { first.current = false; return; }
+    if (first.current===c) return;
     const t = setTimeout(() => {
-      track("calculator_estimate", { weeks: est.weeks, low: est.lo, high: est.hi });
+      if(!est.custom) track("calculator_estimate", { weeks: est.weeks, low: est.lo, high: est.hi });
       // once per visit: the visitor changed the scope and the calculator showed them a new result
       if (!completed.current) { completed.current = true; track("calculator_complete", { calculator: "app", page_path: location.pathname }); }
     }, 800);
     return () => clearTimeout(t);
-  }, [est]);
+  }, [est,c]);
   const chosen = appCalc.features.filter((_, i) => c.features[i]).map((f) => f.label);
   const tags = [appCalc.platforms[c.platform].label, appCalc.stages[c.stage].label, ...chosen].slice(0, 8);
   const summary = () => ({
-    message: `App cost estimate — ${appCalc.platforms[c.platform].label}, ${appCalc.stages[c.stage].label}, ~${est.weeks} weeks, $${est.lo}–$${est.hi}. Features: ${chosen.join(", ") || "core only"}. Design: ${appCalc.designs[c.design].value}, backend: ${appCalc.backends[c.backend].value}.`,
+    message: `App cost estimate — ${appCalc.platforms[c.platform].label}, ${appCalc.stages[c.stage].label}, ${est.weeks} engineering weeks, delivery ${est.schedule}, ${est.custom?"custom quote":"USD $"+est.lo+"–$"+est.hi}. Features: ${chosen.join(", ") || "core only"}. Design: ${appCalc.designs[c.design].value}, backend: ${appCalc.backends[c.backend].value}.`,
   });
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] [&>*]:min-w-0">
@@ -95,10 +95,10 @@ export function AppCostCalculator() {
       </div>
       <Result label="Indicative estimate" disclaimer={appCalc.disclaimer}>
         <ViewSlot scene="calcPhone" props={{ state: scene }} className="mx-auto -mb-2 aspect-[5/4] w-full max-w-[420px]" poster={<Poster />} />
-        <p className="font-display text-[clamp(40px,5vw,64px)] font-bold leading-none tracking-tighter"><span className="grad-text"><Num value={est.lo} format={fmtK} /> – <Num value={est.hi} format={fmtK} /></span></p>
-        <p className="dim mt-2">Typical range for this scope · USD</p>
+        <p className="font-display text-[clamp(40px,5vw,64px)] font-bold leading-none tracking-tighter"><span className="grad-text">{est.custom ? "Custom quote" : <>{fmtK(est.lo)} – {fmtK(est.hi)}</>}</span></p>
+        <p className="dim mt-2">USD · Scope estimate, excluding infrastructure and store fees</p>
         <ul className="my-5 flex flex-wrap gap-1.5" aria-label="Selected scope">{tags.map((t) => <li key={t} className="chip">{t}</li>)}</ul>
-        <Line k="Timeline" v={<>~<Num value={est.weeks} format={fmtWeeks} /> weeks</>} />
+        <Line k="Delivery estimate" v={est.schedule} /><p className="dim">Allow extra time for store review. Engineering effort is shown separately.</p><Line k="Effort" v={<>~<Num value={est.weeks} format={fmtWeeks} /> weeks</>} />
         <div className="h-1.5 overflow-hidden rounded-full bg-white/10" aria-hidden><div className="h-full rounded-full transition-[width] duration-700 ease-[var(--ease-expo)]" style={{ width: `${Math.min(100, (est.weeks / 40) * 100)}%`, background: "var(--grad)" }} /></div>
         <Line k="Team" v={appCalc.team} />
         <Line k="Pricing model" v={appCalc.pricingModel} />

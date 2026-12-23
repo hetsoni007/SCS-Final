@@ -348,7 +348,7 @@
         },
         {
          "t": "p",
-         "html": "30 minutes on your goals, users and constraints — with an honest read on feasibility."
+         "html": "A discovery call about your goals, users and constraints — with an honest read on feasibility."
         }
        ]
       },
@@ -527,7 +527,7 @@
     {
      "t": "form",
      "id": "leadForm",
-     "price": "MVP apps from $2,500 · smaller builds from $1,000",
+     "price": "MVP apps from {{price:lean}} · individual features from {{price:feature}}",
      "fields": [
       {
        "name": "lbName",
@@ -584,7 +584,7 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
@@ -593,7 +593,7 @@
      "title": "Building a fintech product?",
      "sub": "Payments, KYC, compliance and audit trails are the hard part. Tell us the shape of it and we’ll scope it properly.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]
@@ -612,7 +612,7 @@
       },
       {
        "t": "p",
-       "html": "A 30-minute call, then a fixed-price proposal within 48 hours. NDA on request.",
+       "html": "A discovery call, then a fixed-price proposal within 48 hours. NDA on request.",
        "cls": "lead"
       },
       {

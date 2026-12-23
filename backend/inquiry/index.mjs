@@ -4,7 +4,7 @@
 // Env: INQUIRY_TABLE (optional DynamoDB table, key `id`: every valid inquiry is stored before the email is sent), OWNER_EMAIL, FROM_EMAIL, REPLY_PROMISE, RATE_TABLE (DynamoDB, key `pk` string, TTL attribute `ttl`), RATE_LIMIT (default 5 per hour).
 import { createHash } from "node:crypto";
 
-export const WHAT = ["Mobile app", "Web app", "AI feature", "Not sure"];
+export const WHAT = [...["Website development","Mobile application","MVP or SaaS product","AI and automation","Existing software improvements","Dedicated developer","Cloud and DevOps","Help me decide"], "Mobile app", "Web app", "AI feature", "Not sure"];
 export const BUDGETS = ["Not sure yet", "Under $10k", "$10-25k", "$25-60k", "$60k+"];
 export const TIMELINES = ["ASAP", "1-3 months", "3-6 months", "Just exploring"];
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -23,7 +23,7 @@ export function validate(b) {
     landing: clean(b.landing, 300), referrer: clean(b.referrer, 200),
   };
   if (!WHAT.includes(d.what)) e.what = "invalid";
-  if (!BUDGETS.includes(d.budget)) e.budget = "invalid";
+  if (d.budget && !BUDGETS.includes(d.budget)) e.budget = "invalid";
   if (d.timeline && !TIMELINES.includes(d.timeline)) e.timeline = "invalid";
   if (!d.name) e.name = "required";
   if (d.email && !EMAIL.test(d.email)) e.email = "invalid";

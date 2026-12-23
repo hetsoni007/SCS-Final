@@ -3,7 +3,7 @@
  "path": "/contact/",
  "meta": {
   "title": "Contact | Soni Consultancy Services",
-  "description": "Book a free 30-minute call to scope your React Native, MERN or AI app, or send a brief — we reply within one business day.",
+  "description": "Book a free discovery call to scope your React Native, MERN or AI app, or send a brief — we reply within one business day.",
   "robots": "index,follow,max-image-preview:large",
   "canonical": "https://soniconsultancyservices.com/contact/",
   "ogTitle": "Contact — Soni Consultancy Services",
@@ -69,7 +69,7 @@
      "name": "What does a typical app cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "MVP apps start from $2,500, smaller builds from $1,000 and websites from $500; full products scale from there. You get a fixed-price proposal within 48 hours of the call."
+      "text": "MVP apps start from $2,500, individual features from $1,000 and WordPress sites from $500; full products scale from there. You get a fixed-price proposal within 48 hours of the call."
      }
     },
     {
@@ -107,7 +107,7 @@
     },
     {
      "t": "p",
-     "html": "30 minutes, no pitch deck — just an honest conversation about what you're building and whether we're the right team.",
+     "html": "A free discovery call deck — just an honest conversation about what you're building and whether we're the right team.",
      "cls": "lead"
     }
    ]
@@ -130,7 +130,7 @@
         },
         {
          "t": "text",
-         "html": "Book a Free 30-Min Call",
+         "html": "Book a Free discovery call",
          "cls": "t"
         },
         {
@@ -255,7 +255,7 @@
         {
          "t": "form",
          "id": "contactForm",
-   "price": "Websites from $500 · app features from $1,000 · MVP apps from $2,500",
+   "price": "WordPress sites from USD {{price:wordpress}} · app features from {{price:feature}} · MVP apps from {{price:lean}}",
          "fields": [
           {
            "name": "fn",
@@ -488,7 +488,7 @@
       },
       {
        "q": "What does a typical app cost?",
-       "a": "MVP apps start from $2,500, smaller builds from $1,000 and websites from $500; full products scale from there. You get a fixed-price proposal within 48 hours of the call — no vague \"it depends.\""
+       "a": "MVP apps start from $2,500, individual features from $1,000 and WordPress sites from $500; full products scale from there. You get a fixed-price proposal within 48 hours of the call — no vague \"it depends.\""
       },
       {
        "q": "Do you sign NDAs?",

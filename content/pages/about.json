@@ -3,14 +3,14 @@
  "path": "/about/",
  "meta": {
   "title": "About | Soni Consultancy Services",
-  "description": "A senior-only React Native, MERN & AI app studio founded by Het Soni, shipping apps live on the App Store & Google Play across six countries.",
+  "description": "A founder-led React Native, MERN & AI app studio founded by Het Soni, shipping apps live on the App Store & Google Play across six countries.",
   "robots": "index,follow,max-image-preview:large",
   "canonical": "https://soniconsultancyservices.com/about/",
   "ogTitle": "About — Soni Consultancy Services",
-  "ogDescription": "A senior-only React Native, MERN & AI app studio.",
+  "ogDescription": "A founder-led React Native, MERN & AI app studio.",
   "ogType": "website"
  },
- "h1": "A senior-only studio that actually ships.",
+ "h1": "A founder-led software studio in Ahmedabad.",
  "breadcrumb": "Home › About",
  "jsonLd": [
   {
@@ -31,7 +31,7 @@
    "@type": "Person",
    "@id": "https://soniconsultancyservices.com/#het-soni",
    "name": "Het Soni",
-   "jobTitle": "Founder & Lead Engineer",
+   "jobTitle": "Founder & Product Consultant",
    "url": "https://soniconsultancyservices.com/about/",
    "worksFor": {
     "@type": "Organization",
@@ -77,7 +77,7 @@
      "name": "Who founded Soni Consultancy Services?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Het Soni, Founder & Lead Engineer, with 5+ years of senior commercial experience in React Native, MERN and AI."
+      "text": "Het Soni, Founder & Product Consultant, leads discovery and planning alongside the engineering team."
      }
     },
     {
@@ -85,7 +85,7 @@
      "name": "What makes Soni Consultancy Services different from a typical agency?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "We're a boutique studio, not an agency body-shop — the senior engineers on your first call are the ones who write your code and submit your app. No juniors, no account-manager layer."
+      "text": "Het Soni leads discovery, planning and client communication. Engineers design, build and test the software, from the first workflow to launch."
      }
     },
     {
@@ -93,7 +93,7 @@
      "name": "Which countries do you work with clients in?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The UK, US, UAE, India, Canada and Australia — six countries, one standard of senior-only engineering."
+      "text": "The UK, US, UAE, India, Canada and Australia — six countries, one standard of founder-led engineering."
      }
     },
     {
@@ -101,7 +101,7 @@
      "name": "How many apps has Soni Consultancy Services shipped?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "{{storeApps}} apps live in the app stores and {{projectsDelivered}} projects delivered, serving users in 30+ countries."
+      "text": "{{storeApps}} apps live in the app stores and {{projectsDelivered}} portfolio entries including concepts, with six primary markets."
      }
     }
    ]
@@ -118,12 +118,12 @@
     {
      "t": "h",
      "level": 1,
-     "html": "A senior-only studio<br>that actually ships.",
+     "html": "A founder-led software studio in Ahmedabad.",
      "cls": "h1"
     },
     {
      "t": "p",
-     "html": "Soni Consultancy Services builds React Native &amp; MERN apps with AI inside — for founders and teams who care more about shipping than slideware.",
+     "html": "Soni Consultancy Services builds React Native &amp; MERN apps with AI inside — for founders and growing businesses.",
      "cls": "lead"
     }
    ]
@@ -146,7 +146,7 @@
         },
         {
          "t": "text",
-         "html": "Founder &amp; Lead Engineer"
+         "html": "Founder &amp; Product Consultant"
         },
         {
          "t": "chips",
@@ -164,12 +164,12 @@
         {
          "t": "h",
          "level": 2,
-         "html": "Built by engineers, run like a product team.",
+         "html": "Who leads your project?",
          "cls": "h3"
         },
         {
          "t": "p",
-         "html": "We're a boutique studio, not an agency body-shop. The senior engineers on your first call are the ones who write your code and submit your app. We've shipped attendance &amp; payroll, retail ops, creator marketplaces and ride-hailing — real products, live on the App Store and Google Play, across six countries.",
+         "html": "Het Soni leads discovery, planning and client communication. Engineers design, build and test the software, from the first workflow to launch.",
          "cls": "muted"
         },
         {
@@ -209,12 +209,12 @@
        "blocks": [
         {
          "t": "text",
-         "html": "30+",
+         "html": "6",
          "cls": "num"
         },
         {
          "t": "text",
-         "html": "Countries served",
+         "html": "Primary markets",
          "cls": "lbl"
         }
        ]
@@ -229,7 +229,7 @@
         },
         {
          "t": "text",
-         "html": "Projects delivered",
+         "html": "Portfolio entries",
          "cls": "lbl"
         }
        ]
@@ -275,7 +275,7 @@
         {
          "t": "h",
          "level": 3,
-         "html": "Ship over slideware",
+         "html": "Working software delivered regularly",
          "cls": "h3"
         },
         {
@@ -505,7 +505,7 @@
     {
      "t": "form",
      "id": "leadForm",
-     "price": "Websites from $500 · app features from $1,000 · MVP apps from $2,500",
+     "price": "WordPress sites from USD {{price:wordpress}} · app features from {{price:feature}} · MVP apps from {{price:lean}}",
      "fields": [
       {
        "name": "lbName",
@@ -562,7 +562,7 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
@@ -571,7 +571,7 @@
      "title": "Start a conversation.",
      "sub": "No pitch deck, no discovery-call funnel. It goes straight to Het, who reads every brief personally.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]
@@ -593,19 +593,19 @@
      "items": [
       {
        "q": "Who founded Soni Consultancy Services?",
-       "a": "Het Soni, Founder &amp; Lead Engineer, with 5+ years of senior commercial experience in React Native, MERN and AI."
+       "a": "Het Soni, Founder &amp; Product Consultant, leads discovery and planning alongside the engineering team."
       },
       {
        "q": "What makes Soni Consultancy Services different from a typical agency?",
-       "a": "We're a boutique studio, not an agency body-shop — the senior engineers on your first call are the ones who write your code and submit your app. No juniors, no account-manager layer."
+       "a": "Het Soni leads discovery, planning and client communication. Engineers design, build and test the software, from the first workflow to launch."
       },
       {
        "q": "Which countries do you work with clients in?",
-       "a": "The UK, US, UAE, India, Canada and Australia — six countries, one standard of senior-only engineering."
+       "a": "The UK, US, UAE, India, Canada and Australia — six countries, one standard of founder-led engineering."
       },
       {
        "q": "How many apps has Soni Consultancy Services shipped?",
-       "a": "{{storeApps}} apps live in the app stores and {{projectsDelivered}} projects delivered, serving users in 30+ countries."
+       "a": "{{storeApps}} apps live in the app stores and {{projectsDelivered}} portfolio entries including concepts, with six primary markets."
       }
      ]
     }

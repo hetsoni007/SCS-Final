@@ -3,7 +3,7 @@
  "path": "/hire/",
  "meta": {
   "title": "Hire React Native Developers | Soni Consultancy Services",
-  "description": "Hire senior React Native, MERN, Flutter, AI and DevOps engineers — staff augmentation, dedicated teams or contract. IR35-aware, kick-off within 48 hours.",
+  "description": "Hire senior React Native, MERN, Flutter, AI and DevOps engineers — staff augmentation, dedicated teams or contract. IR35-aware, start dates by availability.",
   "keywords": "hire React Native developers, hire MERN developers, staff augmentation, dedicated development team, React Native contractors",
   "robots": "index,follow,max-image-preview:large",
   "canonical": "https://soniconsultancyservices.com/hire/",
@@ -62,7 +62,7 @@
      "name": "How fast can you place a developer?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "We match a candidate within 24 hours of your brief and can kick off within 48 hours."
+      "text": "Rates depend on experience and availability. We confirm a start date after the technical discussion."
      }
     },
     {
@@ -203,7 +203,7 @@
           "Dedicated bandwidth",
           "Weekly demos &amp; updates",
           "Design + Dev + DevOps",
-          "Kick-off within 48 hours"
+          "Agreed start date"
          ]
         },
         {
@@ -446,7 +446,7 @@
     {
      "t": "h",
      "level": 2,
-     "html": "From brief to first commit<br>in 48 hours.",
+     "html": "From your brief to onboarding.",
      "cls": "h2"
     },
     {
@@ -487,7 +487,7 @@
         },
         {
          "t": "p",
-         "html": "We match from our vetted pool within 24 hours — see what we actually <a href=\"/blog/hire-react-native-developers\">screen for</a>."
+         "html": "We match from our vetted pool after reviewing your requirements — see what we actually <a href=\"/blog/hire-react-native-developers\">screen for</a>."
         }
        ]
       },
@@ -506,7 +506,7 @@
         },
         {
          "t": "p",
-         "html": "30 minutes with the engineer — technical &amp; culture fit."
+         "html": "Meet the engineer — technical &amp; culture fit."
         }
        ]
       },
@@ -525,7 +525,7 @@
         },
         {
          "t": "p",
-         "html": "Contracts, onboarding, first standup — within 48 hours."
+         "html": "Contracts, onboarding, first standup — on an agreed date."
         }
        ]
       }
@@ -575,7 +575,7 @@
       },
       {
        "t": "p",
-       "html": "Tell us what you need — we'll match the right engineer within 24 hours.",
+       "html": "Tell us what you need — we'll match the right engineer after reviewing your requirements.",
        "cls": "lead"
       },
       {
@@ -658,16 +658,16 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
      "submit": "Send →",
      "kick": "Start here",
      "title": "Tell us the role you need.",
-     "sub": "Senior engineers only. We’ll come back within 24 hours with who’s available and what it costs.",
+     "sub": "Senior engineers only. We’ll come back after reviewing your requirements with who’s available and what it costs.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]
@@ -693,7 +693,7 @@
       },
       {
        "q": "How fast can you place a developer?",
-       "a": "We match a candidate within 24 hours of your brief and can kick off within 48 hours."
+       "a": "Rates depend on experience and availability. We confirm a start date after the technical discussion."
       },
       {
        "q": "Which roles can I hire?",

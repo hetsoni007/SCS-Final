@@ -3,7 +3,7 @@ export const site = {
   name: "Soni Consultancy Services",
   short: "SCS",
   url: "https://soniconsultancyservices.com",
-  positioning: "React Native · MERN · AI Integration",
+  positioning: "Websites · Mobile MVPs · AI software",
   description:
     "React Native, MERN & AI app development for founders. Senior engineers, fixed-price proposals in 48 hours, apps live on both stores.",
   themeColor: "#060607",
@@ -12,9 +12,9 @@ export const site = {
   calendly: "https://calendly.com/het-soni-soniconsultancyservices/introductory",
   founder: {
     name: "Het Soni",
-    role: "Founder & Lead Engineer",
+    role: "Founder & Product Consultant",
     linkedin: "https://www.linkedin.com/in/hetsoni/",
-    initials: "HS",
+    bio: "I work directly with founders and business owners to turn their ideas into practical software products. I lead discovery, project planning and client communication, working alongside experienced engineers from initial scope to launch.", initials: "HS",
   },
   /** Het's LinkedIn newsletter (name, cadence and description as published on its LinkedIn page). */
   newsletter: {
@@ -62,7 +62,7 @@ export const nav = [
 export const megaServices = [
   { n: "01", label: "React Native App Development", href: "/react-native-app-development/", icon: "phone" },
   { n: "02", label: "MVP Development", href: "/mvp-development/", icon: "blocks" },
-  { n: "03", label: "MERN-Stack & Web Development", href: "/services/#mern", icon: "server" },
+  { n: "03", label: "MERN-Stack & Web Development", href: "/mern-stack-development/", icon: "server" },
   { n: "04", label: "AI Integration", href: "/ai-app-development/", icon: "brain" },
   { n: "05", label: "DevOps & Cloud", href: "/devops-cloud-engineering/", icon: "cloud" },
   { n: "06", label: "Hire a Developer", href: "/hire/", icon: "users" },

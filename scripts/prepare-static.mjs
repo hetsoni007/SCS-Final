@@ -23,7 +23,7 @@ for (const p of ["lab", "lab.html", "lab.txt", "_not-found.html"]) rmSync(join(d
 
 let pages = 0, images = 0;
 for (const file of walk(dest)) {
-  const rel = relative(dest, file);
+  const rel = relative(dest, file).replaceAll("\\", "/");
   const base = rel.split("/").pop();
   if (base === "opengraph-image") { renameSync(file, `${file}.png`); images++; continue; }
   // demos/ holds standalone HTML prototypes (iframed from case studies): served as-is at /demos/<name>/index.html

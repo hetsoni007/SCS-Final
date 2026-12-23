@@ -78,7 +78,7 @@
      "name": "Who actually builds my app?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Het Soni and senior engineers — no handoffs to juniors and no account managers between you and the people writing the code."
+      "text": "Het Soni leads planning and communication. Engineers implement and test the product."
      }
     }
    ]
@@ -269,7 +269,7 @@
         },
         {
          "t": "text",
-         "html": "HR &amp; payroll — 40% faster payroll processing",
+         "html": "HR &amp; payroll — 40% reduction in payroll processing time",
          "cls": "ds"
         },
         {
@@ -290,7 +290,7 @@
         },
         {
          "t": "text",
-         "html": "Creator marketplace — +35% downloads",
+         "html": "Creator marketplace — bookings and rewards",
          "cls": "ds"
         },
         {
@@ -398,7 +398,7 @@
         },
         {
          "t": "p",
-         "html": "30 minutes on your goals, users and constraints — with an honest read on feasibility."
+         "html": "A discovery call about your goals, users and constraints — with an honest read on feasibility."
         }
        ]
       },
@@ -492,7 +492,7 @@
       },
       {
        "q": "Who actually builds my app?",
-       "a": "Het Soni and senior engineers — no handoffs to juniors and no account managers between you and the people writing the code."
+       "a": "Het Soni leads planning and communication. Engineers implement and test the product."
       }
      ]
     }
@@ -503,7 +503,7 @@
     {
      "t": "form",
      "id": "leadForm",
-     "price": "MVP apps from $2,500 · smaller builds from $1,000",
+     "price": "MVP apps from {{price:lean}} · individual features from {{price:feature}}",
      "fields": [
       {
        "name": "lbName",
@@ -560,7 +560,7 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
@@ -569,7 +569,7 @@
      "title": "Building from the UAE?",
      "sub": "Near-identical time zone, on-site visits when a project needs them, and a fixed price within 48 hours.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]
@@ -588,7 +588,7 @@
       },
       {
        "t": "p",
-       "html": "A 30-minute call, then a fixed-price proposal within 48 hours. NDA on request.",
+       "html": "A discovery call, then a fixed-price proposal within 48 hours. NDA on request.",
        "cls": "lead"
       },
       {

@@ -844,7 +844,7 @@
         },
         {
          "t": "p",
-         "html": "Book a free 30-minute call — we’ll map the fastest path from idea to a shipped product."
+         "html": "Book a free discovery call — we’ll map the fastest path from idea to a shipped product."
         },
         {
          "t": "text",
@@ -1037,7 +1037,7 @@
     {
      "t": "form",
      "id": "leadForm",
-   "price": "Websites from $500 · app features from $1,000 · MVP apps from $2,500",
+   "price": "WordPress sites from USD {{price:wordpress}} · app features from {{price:feature}} · MVP apps from {{price:lean}}",
      "fields": [
       {
        "name": "lbName",
@@ -1094,7 +1094,7 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
@@ -1103,7 +1103,7 @@
      "title": "Have a project in mind?",
      "sub": "You’ve read the thinking. If you want it applied to your product, tell us in one line.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]
@@ -1122,7 +1122,7 @@
       },
       {
        "t": "p",
-       "html": "30 minutes. No pitch deck. An honest conversation about what you're building.",
+       "html": "A free discovery call. An honest conversation about what you're building.",
        "cls": "lead"
       },
       {

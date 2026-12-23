@@ -70,7 +70,7 @@ export default function AssistantDemo() {
             <button type="submit" className="btn btn-primary shrink-0" disabled={busy || capped || !input.trim()}>{busy ? "Thinking…" : "Ask"}</button>
           </form>
           <div aria-live="assertive">{error && <p className="mt-3 text-[14px] text-danger">{error}</p>}</div>
-          <p className="dim mt-4">Want a real answer for your product? <a href={site.calendly} className="text-accent-2 underline underline-offset-4">Book a free 30-minute call with a senior engineer →</a></p>
+          <p className="dim mt-4">Want a real answer for your product? <a href={site.calendly} className="text-accent-2 underline underline-offset-4">Book a free discovery call →</a></p>
         </div>
       </div>
     </section>

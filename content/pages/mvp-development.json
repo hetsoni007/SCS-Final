@@ -486,7 +486,7 @@
         },
         {
          "t": "p",
-         "html": "30 minutes on your goals, users and constraints — with an honest read on feasibility. If the idea has a serious problem, you hear it here, not in month three."
+         "html": "A discovery call about your goals, users and constraints — with an honest read on feasibility. If the idea has a serious problem, you hear it here, not in month three."
         }
        ]
       },
@@ -599,12 +599,12 @@
        "blocks": [
         {
          "t": "text",
-         "html": "+35%",
+         "html": "Creator partnerships",
          "cls": "nm"
         },
         {
          "t": "text",
-         "html": "Downloads after launch for a creator–venue marketplace",
+         "html": "Booking and rewards in one marketplace",
          "cls": "ds"
         },
         {
@@ -865,7 +865,7 @@
     {
      "t": "form",
      "id": "leadForm",
-   "price": "MVP apps from $2,500 · smaller builds from $1,000",
+   "price": "MVP apps from {{price:lean}} · individual features from {{price:feature}}",
      "fields": [
       {
        "name": "lbName",
@@ -922,7 +922,7 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
@@ -931,7 +931,7 @@
      "title": "Get a fixed-price MVP estimate.",
      "sub": "Tell us what version one has to prove. You’ll get a scoped, fixed price within 48 hours.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]
@@ -950,7 +950,7 @@
       },
       {
        "t": "p",
-       "html": "A 30-minute scoping call, then a fixed-price proposal within 48 hours. If an MVP is not the right first move, we will tell you on the call. NDA on request.",
+       "html": "A discovery call, then a fixed-price proposal within 48 hours. If an MVP is not the right first move, we will tell you on the call. NDA on request.",
        "cls": "lead"
       },
       {

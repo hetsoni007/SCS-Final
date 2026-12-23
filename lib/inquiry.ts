@@ -7,14 +7,12 @@ export type InquiryPayload = {
 };
 export type InquiryResult = { ok: true } | { ok: false; error: string };
 
-/** Dry run (accept and log, send nothing) only outside production builds, or when NEXT_PUBLIC_INQUIRY_DRY_RUN === "true" (tests, previews). */
-const DRY_RUN = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_INQUIRY_DRY_RUN === "true";
 const clip = (s: unknown, n: number) => String(s ?? "").slice(0, n);
 const device = () => (/Mobi|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop") + ` ${innerWidth}x${innerHeight}`;
 
-/** POST one inquiry to the Lambda route. With no endpoint configured (dev, tests, previews) it is accepted and logged, never sent. */
+/** POST one inquiry to the Lambda route. With no endpoint configured (dev, tests, previews) the user sees a recovery message. */
 export async function sendInquiry(p: InquiryPayload): Promise<InquiryResult> {
-  if (p.hp) return { ok: true };
+  if (p.hp) return { ok:false, error:"Please reload the form and try again." };
   const body = {
     what: clip(p.what, 30), description: clip(p.description, 300), name: clip(p.name, 100).trim(), email: clip(p.email, 200).trim(),
     whatsapp: clip(p.whatsapp, 30).trim(), budget: clip(p.budget, 30), timeline: clip(p.timeline, 30), consent: p.consent === true,
@@ -23,7 +21,6 @@ export async function sendInquiry(p: InquiryPayload): Promise<InquiryResult> {
   };
   if (!inquiry.endpoint) {
     // A production build with no endpoint must never report success: that would drop real leads silently.
-    if (DRY_RUN) { console.info("[inquiry] dry run (no endpoint configured)"); return { ok: true }; }
     return { ok: false, error: `Sending isn’t available right now. Please WhatsApp us or email ${site.email}.` };
   }
   try {

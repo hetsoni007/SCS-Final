@@ -1,29 +1,10 @@
 "use client";
 import Link from "next/link";
-import { Fragment, useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import ViewSlot from "@/components/three/ViewSlot";
 import { useApp } from "@/components/providers/AppProviders";
 import { useProgress } from "@/lib/use-progress";
 import { site } from "@/content/site";
-import WhatsAppLink from "@/components/inquiry/WhatsAppLink";
-
-const LINE1 = ["Build", "iOS", "&", "Android", "MVPs", "from"], LINE2 = ["8", "weeks."];
-// each character's position in the headline, for the staggered CSS reveal (--ci).
-// Words are inline-blocks, so the spaces sit between them (a trailing space inside one would be trimmed).
-const OFFSET = [...LINE1, ...LINE2].reduce<number[]>((a, w, i, all) => [...a, i ? a[i - 1] + all[i - 1].length : 0], []);
-const Word = ({ w, at, grad = false }: { w: string; at: number; grad?: boolean }) => (
-  <span className="split-word" aria-hidden>
-    {[...w].map((c, i) => <span key={i} className={`split-char ${grad ? "grad-text" : ""}`} style={{ "--ci": at + i } as React.CSSProperties}>{c}</span>)}
-  </span>
-);
-
-/**
- * S1 — "Idea → App Store". The H1 + CTAs are plain server-rendered HTML, painted on the first frame (the
- * headline's character reveal is a CSS animation in app/globals.css, so it never waits for JavaScript);
- * the particle canvas attaches behind them later. Wherever WebGL is expected the section is a tall
- * sticky track from first paint (so nothing shifts when the canvas arrives) and scroll assembles the
- * particles into the device pair. Reduced motion / no GPU: a normal one-screen hero with a static composition.
- */
 export default function Hero({ storeApps }: { storeApps: number }) {
   const track = useRef<HTMLElement>(null), copy = useRef<HTMLDivElement>(null), cap = useRef<HTMLDivElement>(null);
   const state = useRef({ progress: 0 });
@@ -41,7 +22,7 @@ export default function Hero({ storeApps }: { storeApps: number }) {
 
   return (
     <section ref={track} className="relative" style={{ height: expectGl ? "240svh" : undefined }} data-loc="hero">
-      <div className={`${expectGl ? "sticky top-0 h-[100svh]" : "relative min-h-[100svh]"} flex overflow-hidden`}>
+      <div className={`${expectGl ? "sticky top-0 min-h-[100svh]" : "relative min-h-[100svh]"} flex overflow-hidden`}>
         <ViewSlot scene="hero" props={{ state }} className="!absolute inset-0" />
         {/* static composition for no-WebGL / reduced motion */}
         {!expectGl && (
@@ -56,22 +37,18 @@ export default function Hero({ storeApps }: { storeApps: number }) {
         )}
         <div ref={copy} className="wrap relative z-10 flex flex-col justify-center pb-16 pt-[calc(var(--nav-h)+48px)] will-change-transform">
           <p className="eyebrow">{site.positioning}</p>
-          <h1 className="display mt-6 max-w-[14ch]" aria-label="Build iOS & Android MVPs from 8 weeks." style={{ perspective: 900 }}>
-            {LINE1.map((w, i) => <Fragment key={w}>{i > 0 && " "}<Word w={w} at={OFFSET[i]} /></Fragment>)}
-            <br aria-hidden />
-            {LINE2.map((w, i) => <Fragment key={w}>{i > 0 && " "}<Word w={w} at={OFFSET[LINE1.length + i]} grad /></Fragment>)}
-          </h1>
+          <h1 className="display mt-5 max-w-[16ch] !text-[clamp(36px,min(5vw,8vh),88px)]">Turn Your Business Idea Into a <span className="grad-text">Working Digital Product.</span></h1>
           <p className="lead mt-7 max-w-[56ch]">
-            We design and build <strong className="font-semibold text-hi">cross-platform iOS &amp; Android apps</strong> in React Native &amp; MERN — with AI built in. Real products, live on both stores, shipped by senior engineers.
+            We build custom websites, mobile applications and AI-powered software for startups and growing businesses. Get a clear scope, transparent pricing and experienced engineers from day one.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#proposal" className="btn btn-primary btn-lg" data-magnetic="0.25" data-cta>Get my fixed-price proposal</a>
-            <WhatsAppLink className="btn btn-glass btn-lg !gap-2" />
+            <a href="#proposal" className="btn btn-primary btn-lg" data-magnetic="0.25" data-cta>Get My Free Project Estimate</a>
+            <Link href="/work/" className="btn btn-glass btn-lg" data-cta>Explore Our Work</Link>
           </div>
-          <p className="mt-4"><Link href="/work/" className="text-[15px] text-mid underline-offset-4 hover:text-hi hover:underline" data-cta>View our portfolio →</Link></p>
+
           <p className="dim mt-6 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="inline-block h-2 w-2 rounded-full bg-success shadow-[0_0_10px_var(--success)]" aria-hidden />
-            GoodFirms 5.0 · {storeApps} apps live in the app stores
+            <span>GoodFirms 5.0 (1 review) · {storeApps} apps in our store portfolio</span>
           </p>
         </div>
         {expectGl && (

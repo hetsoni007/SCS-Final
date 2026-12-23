@@ -3,7 +3,7 @@
  "path": "/app-cost-calculator/",
  "meta": {
   "title": "App Development Cost Calculator: Free, No Signup (2026)",
-  "description": "Free app development cost calculator, no signup. Pick platforms and features for an instant estimate: MVPs from $2,500, features from $1,000, websites from $500.",
+  "description": "Free app development cost calculator, no signup. Pick platforms and features for an instant estimate: MVPs from $2,500, features from $1,000, WordPress sites from $500.",
   "keywords": "app development cost calculator, react native app cost, mobile app cost estimate, MERN app cost, how much does an app cost",
   "robots": "index,follow,max-image-preview:large",
   "canonical": "https://soniconsultancyservices.com/app-cost-calculator/",
@@ -34,7 +34,7 @@
    "author": {
     "@type": "Person",
     "name": "Het Soni",
-    "jobTitle": "Founder & Lead Engineer",
+    "jobTitle": "Founder & Product Consultant",
     "url": "https://soniconsultancyservices.com/about/"
    },
    "dateModified": "2026-11-01"
@@ -111,7 +111,7 @@
      "name": "How long does it take to build an app?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "In our model a lean MVP is about 7 weeks and a market-ready product about 25 weeks. See how long it takes to build a mobile app and three worked examples with real numbers."
+      "text": "In our model a lean MVP is about 7 engineering weeks (8–10 weeks for delivery) and a market-ready example about 25 engineering weeks, quoted individually. See how long it takes to build a mobile app and three worked examples with real numbers."
      }
     }
    ]
@@ -133,12 +133,12 @@
     },
     {
      "t": "p",
-     "html": "MVP apps start from $2,500, smaller builds from $1,000 and websites from $500, and in our model a lean MVP takes about 7 weeks. Pick your platforms and features for a free, instant estimate with no signup, then get a precise fixed-price quote after a 30-minute call.",
+     "html": "Lean mobile MVPs start at USD {{price:lean}}. The default includes accounts and a managed backend. Use the controls to compare engineering effort, budget and estimated delivery.",
      "cls": "lead"
     },
     {
      "t": "p",
-     "html": "By <strong>Het Soni</strong>, Founder &amp; Lead Engineer · Last updated: 1 November 2026",
+     "html": "By <strong>Het Soni</strong>, Founder &amp; Product Consultant · Last updated: 1 November 2026",
      "cls": "dim"
     }
    ]
@@ -523,7 +523,7 @@
           },
           {
            "t": "text",
-           "html": "$14k – $26k",
+           "html": "Estimate your scope",
            "cls": "result-num"
           },
           {
@@ -597,7 +597,7 @@
     },
     {
      "t": "p",
-     "html": "Every app estimate comes down to the weeks of engineering multiplied by a rate. The calculator starts from a base for your build stage, adds weeks for each feature and for the backend you choose, then adjusts for platforms and design depth. The result is an indicative range in weeks and US dollars."
+     "html": "The estimate uses engineering effort at an indicative blended USD $360–$600 per week, rounded to $500 and subject to the applicable minimum. Advanced and enterprise projects need a custom quote. The calculator starts from a base for your build stage, adds weeks for each feature and for the backend you choose, then adjusts for platforms and design depth. The result is an indicative range in weeks and US dollars."
     },
     {
      "t": "p",
@@ -642,7 +642,7 @@
       },
       {
        "q": "How long does it take to build an app?",
-       "a": "In our model a lean MVP is about 7 weeks and a market-ready product about 25 weeks. See <a href=\"/blog/how-long-to-build-an-app\">how long it takes to build a mobile app</a> and <a href=\"/blog/mobile-app-cost-examples\">three worked examples with real numbers</a>."
+       "a": "In our model a lean MVP is about 7 engineering weeks (8–10 weeks for delivery) and a market-ready example about 25 engineering weeks, quoted individually. See <a href=\"/blog/how-long-to-build-an-app\">how long it takes to build a mobile app</a> and <a href=\"/blog/mobile-app-cost-examples\">three worked examples with real numbers</a>."
       }
      ]
     }
@@ -662,7 +662,7 @@
       },
       {
        "t": "p",
-       "html": "Book a free 30-minute call — we'll turn this estimate into a fixed-price proposal within 48 hours.",
+       "html": "Book a free discovery call — we'll turn this estimate into a fixed-price proposal within 48 hours.",
        "cls": "lead"
       },
       {

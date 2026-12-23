@@ -33,7 +33,7 @@ function InlineCalendly() {
   return (
     <div className="relative h-[660px] w-full">
       <p className="muted absolute inset-0 grid place-items-center p-6 text-center text-[15px]">Loading the scheduler… If it doesn&apos;t appear, <a {...newTab}>open Calendly in a new tab</a>.</p>
-      <iframe src={`${site.calendly}?hide_gdpr_banner=1&background_color=0b0c10&text_color=f4f5f7&primary_color=7c5cff`} title="Book a free 30-minute call with Het Soni" className="relative h-full w-full" />
+      <iframe src={`${site.calendly}?hide_gdpr_banner=1&background_color=0b0c10&text_color=f4f5f7&primary_color=7c5cff`} title="Book a free discovery call with Het Soni" className="relative h-full w-full" />
     </div>
   );
 }

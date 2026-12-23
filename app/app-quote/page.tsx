@@ -10,7 +10,7 @@ import { site } from "@/content/site";
 // Paid-traffic landing page: kept out of search results and the sitemap so it never competes with the service pages.
 export const metadata: Metadata = {
   title: "Fixed-price iOS & Android MVPs — proposal in 48 hours",
-  description: "Fixed-price iOS & Android MVPs from 8 weeks. Senior engineers, a written proposal in 48 hours.",
+  description: "Fixed-price iOS & Android MVPs in an estimated 8–10 weeks. Senior engineers, a written proposal in 48 hours.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/app-quote/" },
 };
@@ -23,14 +23,14 @@ export default function AppQuote() {
       <section className="relative pt-[calc(var(--nav-h)+28px)] md:pt-[calc(var(--nav-h)+64px)]" data-loc="hero">
         <div className="wrap pb-10 md:pb-16">
           <p className="eyebrow">{site.positioning}</p>
-          <h1 className="display mt-3 !text-[clamp(30px,8.4vw,72px)] !leading-[1.04] md:mt-5 md:max-w-[18ch]">Fixed-price iOS &amp; Android MVPs from 8 weeks. <span className="grad-text">Proposal in 48 hours.</span></h1>
+          <h1 className="display mt-3 !text-[clamp(30px,8.4vw,72px)] !leading-[1.04] md:mt-5 md:max-w-[18ch]">Fixed-price iOS &amp; Android MVPs in an estimated 8–10 weeks. <span className="grad-text">Proposal in 48 hours.</span></h1>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#proposal" data-inquiry className="btn btn-primary btn-lg !min-h-[52px] !px-6" data-cta>Get my fixed-price proposal</a>
             <WhatsAppLink className="btn btn-glass btn-lg !min-h-[52px] !gap-2 !px-6" />
           </div>
           <p className="dim mt-4 flex flex-wrap items-center gap-x-2">
             <span className="inline-block h-2 w-2 rounded-full bg-success" aria-hidden />
-            GoodFirms 5.0 · {projectsDelivered} projects delivered, {storeAppCount} apps live in the app stores
+            GoodFirms 5.0 (1 review) · {projectsDelivered} portfolio entries including concepts, {storeAppCount} apps live in the app stores
           </p>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default function AppQuote() {
           <div>
             <p className="eyebrow">Who you’ll work with</p>
             <h2 className="h3 mt-3">{site.founder.name} — {site.founder.role}</h2>
-            <p className="muted mt-4 max-w-[62ch]">5+ years building and shipping commercial apps — React Native, MERN and AI — live on the App Store and Google Play. The senior engineer who scopes, builds and ships your product is the person you talk to, not a sales rep who hands it to juniors.</p>
+            <p className="muted mt-4 max-w-[62ch]">{site.founder.bio}</p>
           </div>
         </div>
       </section>

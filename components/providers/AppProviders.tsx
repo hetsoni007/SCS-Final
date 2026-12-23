@@ -46,6 +46,15 @@ const idle = (fn: () => void) =>
 
 export default function AppProviders({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+useEffect(()=>{
+const page_path=pathname;
+if(/^\/work\/?$/.test(pathname))track("portfolio_view",{page_path});
+else if(pathname.startsWith("/work/"))track("case_study_view",{page_path});
+else if(!pathname.startsWith("/blog/")&&/development|services|hire|consulting|engineering|maintenance|rescue|design|campaign/.test(pathname))track("service_view",{page_path});
+const start=()=>track("calculator_started",{page_path});
+if(pathname.includes("calculator"))document.addEventListener("change",start,{once:true});
+return ()=>document.removeEventListener("change",start);
+},[pathname]);
   // ── preferences held by the browser (OS motion setting or the footer toggle; theme)
   const reduced = useSyncExternalStore(prefs.subscribe, prefs.reduced, serverPrefs.reduced);
   const theme = useSyncExternalStore(prefs.subscribe, prefs.theme, serverPrefs.theme);
@@ -90,7 +99,7 @@ export default function AppProviders({ children }: { children: ReactNode }) {
   //    touch devices → on the first touch, scroll or key press, or 6 s after load, whichever comes first,
   //    so the download and shader compile never compete with first render on a phone.
   useEffect(() => {
-    if (mountGl) return;
+    if (mountGl || reduced || !probed || detected === "none") return;
     const go = () => setMountGl(true);
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const cleanups: (() => void)[] = [];
@@ -107,7 +116,7 @@ export default function AppProviders({ children }: { children: ReactNode }) {
       afterLoad(() => { const t = setTimeout(go, 6000); cleanups.push(() => clearTimeout(t)); });
     }
     return () => cleanups.forEach((c) => c());
-  }, [mountGl]);
+  }, [mountGl, reduced, probed, detected]);
 
   // ── Lenis smooth scroll synced to the GSAP ticker (disabled for reduced motion / touch)
   useEffect(() => {
@@ -192,19 +201,23 @@ export default function AppProviders({ children }: { children: ReactNode }) {
     }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
     const scan = () => document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => io.observe(el));
     scan();
-    const mo = new MutationObserver(scan);
+    let frame = 0;
+    const mo = new MutationObserver(() => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; scan(); }); });
     mo.observe(document.body, { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); };
+    return () => { io.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); };
   }, [pathname]);
 
   // ── on route change: scroll to top through Lenis, refresh ScrollTrigger
   useEffect(() => {
     captureAttribution();
+    const unsubscribe = prefs.subscribe(captureAttribution);
+
     // Meta ViewContent on the pages ads land on, once per page per session
     if (pathname === "/" || pathname.startsWith("/app-quote")) {
       try { const k = `scs_vc_${pathname}`; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); metaViewContent(pathname); } } catch {}
     }
     if (!window.location.hash) lenisRef.current?.scrollTo(0, { immediate: true });
+    return unsubscribe;
   }, [pathname]);
 
   // ── Calendly: every calendly link opens the modal (plain link remains the no-JS fallback)
@@ -233,7 +246,7 @@ export default function AppProviders({ children }: { children: ReactNode }) {
         a.href = waHref(window.location.pathname); // current page + utm_campaign at click time
         track("whatsapp_click", { location: a.closest<HTMLElement>("[data-loc]")?.dataset.loc || "page", page_path: window.location.pathname });
       }
-      const href = a.getAttribute("href") || "";
+      const href = a.getAttribute("href") || ""; if(href.startsWith("tel:"))track("phone_click"); if(href.startsWith("mailto:"))track("email_click");
       const label = (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80);
       const location = a.closest<HTMLElement>("[data-loc]")?.dataset.loc || a.closest("header,footer,nav")?.tagName.toLowerCase() || "page";
       if (a.classList.contains("btn") || a.dataset.cta) track("cta_click", { location, label });

@@ -96,14 +96,14 @@ export function FinalCTA() {
       <ViewSlot scene="portal" props={{ state }} className="!absolute inset-0" poster={<Poster kind="portal" />} />
       <div className="wrap relative z-10 flex min-h-[92vh] flex-col items-center justify-center py-28 text-center">
         <h2 id="cta-h" className="h1 max-w-[14ch]" data-reveal>Have an app idea?<br />Let&apos;s pressure-test it — free.</h2>
-        <p className="lead mt-6" data-reveal>30 minutes with a senior engineer. We&apos;ll tell you what it takes to build, what it costs, and whether we&apos;re the right team. No pitch, no obligation.</p>
+        <p className="lead mt-6" data-reveal>A free discovery call with our team. We&apos;ll tell you what it takes to build, what it costs, and whether we&apos;re the right team. No pitch, no obligation.</p>
         <div className="mt-10 flex flex-col items-center gap-4 transition-[opacity,transform] duration-500" style={{ opacity: zooming ? 0 : 1, transform: zooming ? "scale(0.9)" : "none" }}>
           <a href={site.calendly} data-no-modal className="btn btn-primary btn-xl" data-magnetic="0.35" data-cursor="Book" data-cta
-            onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); state.current.zoom = 1; setZooming(true); }}>Book Your Free Call →</a>
-          <span className="mono text-[12px] uppercase tracking-[.25em] text-mid">30 minutes with a senior engineer</span>
+            onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); state.current.zoom = 1; setZooming(true); }}>Book a Free Discovery Call →</a>
+          <span className="mono text-[12px] uppercase tracking-[.25em] text-mid">A free discovery call with our team</span>
           <Link href="/contact/" className="btn btn-glass mt-2" data-cta>Send a brief</Link>
         </div>
-        <p className="dim mt-10">You own all code &amp; IP · NDA on request · Free intro call, no upfront fee · Fixed scope &amp; price up front</p>
+        <p className="dim mt-10">You own all code &amp; IP · NDA on request · Free initial consultation · Fixed scope &amp; price up front</p>
         <p className="dim mt-2">Or email <a href={`mailto:${site.email}`} className="underline underline-offset-4 hover:text-hi">{site.email}</a></p>
       </div>
     </section>

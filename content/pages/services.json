@@ -66,7 +66,7 @@
      "name": "What services does Soni Consultancy Services offer?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Five core services: React Native app development, MERN-stack & web development, AI integration (Claude & GPT), DevOps & cloud engineering, and hiring a developer through staff augmentation or a dedicated pod."
+      "text": "Our services include React Native app development, MERN-stack & web development, AI integration (Claude & GPT), DevOps & cloud engineering, and hiring a developer through staff augmentation or a dedicated pod."
      }
     },
     {
@@ -688,7 +688,7 @@
     {
      "t": "form",
      "id": "leadForm",
-     "price": "Websites from $500 · app features from $1,000 · MVP apps from $2,500",
+     "price": "WordPress sites from USD {{price:wordpress}} · app features from {{price:feature}} · MVP apps from {{price:lean}}",
      "fields": [
       {
        "name": "lbName",
@@ -745,7 +745,7 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
@@ -754,7 +754,7 @@
      "title": "Tell us what you’re building.",
      "sub": "One short form. You get a straight answer on scope and a fixed price within 48 hours — or an honest no if it isn’t a fit.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]
@@ -776,7 +776,7 @@
      "items": [
       {
        "q": "What services does Soni Consultancy Services offer?",
-       "a": "Five core services: React Native app development, MERN-stack &amp; web development, AI integration (Claude &amp; GPT), DevOps &amp; cloud engineering, and hiring a developer through staff augmentation or a dedicated pod."
+       "a": "Our services include React Native app development, MERN-stack &amp; web development, AI integration (Claude &amp; GPT), DevOps &amp; cloud engineering, and hiring a developer through staff augmentation or a dedicated pod."
       },
       {
        "q": "What's your development process?",

@@ -745,3 +745,12 @@ a:hover .thumb > .legacy-art, a:focus-visible .thumb > .legacy-art { transform: 
 
 /* Before hydration, reduced-motion visitors already get the one-screen hero (the tall scroll track is for the 3D sequence). */
 :root[data-motion="reduce"] [data-loc="hero"] { height: auto !important; }
+
+main :where(h1,h2,h3,p,a,summary,button,dd) { overflow-wrap:anywhere }
+main :where(.grid > *) { min-width:0 }
+:focus-visible { outline: 3px solid var(--accent); outline-offset:4px }
+@media(max-width:480px){.btn{max-width:100%;white-space:normal;text-align:center} main .wrap {max-width:100%} }
+body:has([data-loc="campaign"]) :is(header nav,footer nav){display:none}
+
+main .chip {white-space:normal;max-width:100%;overflow-wrap:anywhere;height:auto;min-height:32px}
+main ul.flex.flex-wrap > li {max-width:100%;min-width:0}

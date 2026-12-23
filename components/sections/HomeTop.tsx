@@ -7,7 +7,7 @@ import { Marquee } from "@/components/ui/Bits";
 import { useApp } from "@/components/providers/AppProviders";
 import { useProgress } from "@/lib/use-progress";
 import { megaServices } from "@/content/site";
-import { homeServices, marquee, process } from "@/content/home";
+import { homeServices, marquee, process as steps } from "@/content/home";
 
 /* S2 — trust marquee (dual direction, speeds up with scroll velocity) */
 export function TrustMarquee() {
@@ -45,8 +45,8 @@ export function ServicesPinned() {
         <div className={pin ? "sticky top-0 flex h-screen flex-col justify-center overflow-hidden" : "section"}>
           <div className="wrap">
             <p className="eyebrow">What we do</p>
-            <h2 id="svc-h" className="h2 mt-4">One team, from idea<br />to App Store.</h2>
-            <p className="lead mt-4">Mobile-first, AI-ready, senior-only. We own design, build and launch so you ship faster with fewer moving parts.</p>
+            <h2 id="svc-h" className="h2 mt-4">From your first website<br />to a mobile product.</h2>
+            <p className="lead mt-4">Start with one mobile journey, a web dashboard or an AI workflow. We plan, build and test each release with you.</p>
           </div>
           <div ref={row} className={pin ? "mt-10 flex w-max gap-6 px-[max(16px,calc((100vw-1440px)/2+56px))] will-change-transform" : "wrap mt-10 grid gap-5"}>
             {homeServices.map((s, i) => (
@@ -68,7 +68,7 @@ export function ServicesPinned() {
               </article>
             ))}
             <div className={`glass flex flex-col justify-center p-8 md:p-10 ${pin ? "h-[56vh] w-[min(60vw,560px)]" : ""}`}>
-              <p className="eyebrow">All 7 services</p>
+              <p className="eyebrow">Core services</p>
               <ul className="mt-5 grid gap-2.5">
                 {megaServices.map((m) => <li key={m.href}><Link href={m.href} className="text-[17px] text-mid hover:text-hi"><span className="step-n mr-3">{m.n}</span>{m.label}</Link></li>)}
               </ul>
@@ -101,7 +101,7 @@ export function ProcessPipeline({ compact = false }: { compact?: boolean }) {
               <h2 id="proc-h" className="h2 mt-4">Five steps. No surprises.</h2>
             </div>
             <ol className={pinned ? "relative mt-auto min-h-[190px] max-w-[560px]" : "mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5"}>
-              {process.map((s, i) => (
+              {steps.map((s, i) => (
                 <li key={s.n} className={pinned ? `glass absolute inset-x-0 bottom-0 p-7 transition-all duration-500 ${active === i ? "opacity-100" : "pointer-events-none translate-y-6 opacity-0"}` : "glass spot p-6"} aria-current={pinned && active === i ? "step" : undefined} {...(!pinned ? { "data-reveal": true, style: { "--i": i } as React.CSSProperties } : {})}>
                   <span className="step-n">{s.n}</span>
                   <h3 className={`h3 mt-2 ${pinned ? "!text-[36px]" : ""}`}>{s.title}</h3>
@@ -112,7 +112,7 @@ export function ProcessPipeline({ compact = false }: { compact?: boolean }) {
           </div>
           {pinned && (
             <ol aria-hidden className="absolute right-[clamp(16px,4vw,56px)] top-1/2 z-10 grid -translate-y-1/2 gap-4 max-md:hidden">
-              {process.map((s, i) => <li key={s.n} className={`mono flex items-center gap-3 text-[12px] transition-colors ${active === i ? "text-accent-2" : "text-lo"}`}><span className={`h-px transition-all ${active === i ? "w-10 bg-accent-2" : "w-5 bg-current"}`} />{s.n}</li>)}
+              {steps.map((s, i) => <li key={s.n} className={`mono flex items-center gap-3 text-[12px] transition-colors ${active === i ? "text-accent-2" : "text-lo"}`}><span className={`h-px transition-all ${active === i ? "w-10 bg-accent-2" : "w-5 bg-current"}`} />{s.n}</li>)}
             </ol>
           )}
         </div>

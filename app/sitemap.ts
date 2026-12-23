@@ -1,3 +1,4 @@
+import {offers} from "@/content/offers";
 import type { MetadataRoute } from "next";
 import { allPageSlugs, getPage, getPosts } from "@/lib/content";
 import { cases } from "@/content/work";
@@ -14,5 +15,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = allPageSlugs().map((s) => { const p = getPage(s); const lastModified = pageLastmod[s] ?? (s === "blog" ? newest : undefined); return { url: s === "index" ? site.url : `${site.url}${p.path}`, ...(lastModified ? { lastModified } : {}), changeFrequency: "monthly" as const, priority: s === "index" ? 1 : 0.8 }; });
   const work = cases.map((c) => ({ url: `${site.url}/work/${c.slug}/`, changeFrequency: "monthly" as const, priority: 0.6 }));
   const posts = all.map((p) => ({ url: p.canonical, lastModified: p.dateModified ?? p.datePublished, changeFrequency: "monthly" as const, priority: 0.7 }));
-  return [...pages, ...work, ...posts];
+  return [...pages,...offers.map(o=>({url:site.url+"/"+o.slug+"/"})), ...work, ...posts];
 }

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import AppProviders from "@/components/providers/AppProviders";
 import Nav from "@/components/ui/Nav";
@@ -8,13 +8,12 @@ import Footer from "@/components/ui/Footer";
 import Chrome from "@/components/ui/Chrome";
 import MobileBar from "@/components/ui/MobileBar";
 import { site } from "@/content/site";
-import { preloader } from "@/lib/motion";
 import { JsonLd, organizationSchema, websiteSchema } from "@/lib/schema";
 import { ADS_TAG_ID } from "@/lib/ads";
 
-const display = Space_Grotesk({ subsets: ["latin"], variable: "--f-display", display: "swap", weight: ["500", "600", "700"] });
-const body = Inter({ subsets: ["latin"], variable: "--f-body", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono", display: "swap", weight: ["400", "500", "600"], preload: false });
+const display = localFont({src:"../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",variable:"--f-display",display:"swap",preload:true});
+const body = localFont({src:"../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",variable:"--f-body",display:"swap",preload:true});
+const mono = localFont({src:"../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",variable:"--f-mono",display:"swap",preload:false});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -33,7 +32,7 @@ export const viewport: Viewport = { themeColor: site.themeColor, width: "device-
  * Runs before paint: theme, motion preference, a `js` flag so reveals never hide content without JS, and the
  * first-visit intro flag (wide screens only, never with reduced motion or data saver) that shows the intro cover.
  */
-const boot = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('scs-theme'),m=localStorage.getItem('scs-motion');d.dataset.theme=t==='light'?'light':'dark';d.dataset.motion=m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'reduce':'full');d.classList.add('js')}catch(e){d.dataset.theme='dark'}try{var k='${preloader.storageKey}',s=sessionStorage.getItem(k),c=navigator.connection;sessionStorage.setItem(k,'1');if(!s&&d.dataset.motion==='full'&&matchMedia('(min-width: 768px)').matches&&!(c&&c.saveData))d.dataset.intro='1'}catch(e){}})();`;
+const boot = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('scs-theme'),m=localStorage.getItem('scs-motion');d.dataset.theme=t==='light'?'light':'dark';d.dataset.motion=m||(matchMedia('(prefers-reduced-motion: reduce)').matches?'reduce':'full');d.classList.add('js')}catch(e){d.dataset.theme='dark'}})();`;
 
 // Google Tag Manager with Consent Mode: the container loads for every visitor, with storage denied until the
 // visitor accepts analytics cookies (a returning visitor's stored choice is applied at once). Ad storage stays
@@ -53,16 +52,21 @@ const gtmBoot = GTM_ID
 const prodHostPattern = new URL(site.url).hostname.replace(/\./g, "\\.");
 const metaBoot = `if(/^(www\\.)?${prodHostPattern}$/.test(location.hostname)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');var c='revoke';try{if(localStorage.getItem('scs-consent')==='granted')c='grant'}catch(e){}fbq('consent',c);fbq('init','${site.metaPixelId}');fbq('track','PageView');}`;
 
+// Load measurement providers only after an affirmative choice.
+function onConsent(code:string) {
+  return "(function(){var started=false;function start(){if(started)return;started=true;"+code+"}"+
+    "window.addEventListener('scs-analytics-granted',start);try{if(localStorage.getItem('scs-consent')==='granted')start()}catch(e){}})();";
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-theme="dark" className={`${display.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
-        {gtmBoot && <script dangerouslySetInnerHTML={{ __html: gtmBoot }} />}
-        <script dangerouslySetInnerHTML={{ __html: metaBoot }} />
+        {gtmBoot && <script dangerouslySetInnerHTML={{ __html: onConsent(gtmBoot) }} />}
+        <script dangerouslySetInnerHTML={{ __html: onConsent(metaBoot) }} />
       </head>
       <body>
-        {GTM_ID && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} /></noscript>}
         {/* first-visit intro cover: shown by the boot script's data-intro flag, animated by ui/Preloader */}
         <div className="intro-cover" aria-hidden><span className="intro-mark">SCS</span></div>
         <a href="#main" className="skip-link">Skip to content</a>

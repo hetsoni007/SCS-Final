@@ -63,7 +63,7 @@
      "name": "What real results have you delivered for clients?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Measured outcomes, not vanity metrics: 40% less payroll processing time for our HR & Payroll platform, a 35% lift in downloads and 20% rise in venue bookings for our Creator–Venue Marketplace, standardised multi-store operations for our Retail Operations platform, and average booking time down to ~3 minutes for our Ride-Hailing platform. Product names are withheld under client NDAs — metrics are real."
+      "text": "Our HR platform case study reports a 40% reduction in payroll processing time. The retail and creator products bring previously separate workflows together. Client names are withheld under NDA."
      }
     },
     {
@@ -2502,7 +2502,7 @@
     {
      "t": "form",
      "id": "leadForm",
-     "price": "Websites from $500 · app features from $1,000 · MVP apps from $2,500",
+     "price": "WordPress sites from USD {{price:wordpress}} · app features from {{price:feature}} · MVP apps from {{price:lean}}",
      "fields": [
       {
        "name": "lbName",
@@ -2559,7 +2559,7 @@
       },
       {
        "type": "checkbox",
-       "label": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+       "label": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
        "required": false
       }
      ],
@@ -2568,7 +2568,7 @@
      "title": "Want something like this built?",
      "sub": "Tell us what you have in mind. We’ll tell you what it takes, and what it doesn’t need.",
      "note": "Replies within one business day · no upfront fee to talk",
-     "consent": "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.",
+     "consent": "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.",
      "success": "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly."
     }
    ]
@@ -2590,7 +2590,7 @@
      "items": [
       {
        "q": "What real results have you delivered for clients?",
-       "a": "Measured outcomes, not vanity metrics: 40% less payroll processing time for our HR &amp; Payroll platform, a 35% lift in downloads and 20% rise in venue bookings for our Creator–Venue Marketplace, standardised multi-store operations for our Retail Operations platform, and average booking time down to ~3 minutes for our Ride-Hailing platform. Product names are withheld under client NDAs — every metric is real."
+       "a": "Our HR platform case study reports a 40% reduction in payroll processing time. The retail and creator products bring previously separate workflows together. Client names are withheld under NDA."
       },
       {
        "q": "Are the Web3 Creator and Fan Investment platforms real, shipped products?",

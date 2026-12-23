@@ -9,6 +9,6 @@ export const START_FIELDS: FieldDef[] = [
   { name: "budget", label: "Budget", type: "select", options: ["Not sure yet", "<$10k", "$10-25k", "$25-60k", "$60k+"], half: true },
   { name: "timeline", label: "Timeline", type: "select", options: ["ASAP", "1-3 months", "3-6 months", "Just exploring"], half: true },
 ];
-export const START_CONSENT = "I agree to Soni Consultancy Services storing these details to reply to my enquiry. No newsletter, no sharing with anyone else. Privacy.";
+export const START_CONSENT = "I agree to Soni Consultancy Services using my information to respond to this enquiry, as described in the Privacy Policy.";
 export const START_SUCCESS = "✓ Thanks — that’s with Het. You’ll get a reply within one business day, usually with either a straight answer or the two or three questions needed to scope it properly.";
 export const START_NOTE = "Replies within one business day · no upfront fee to talk";

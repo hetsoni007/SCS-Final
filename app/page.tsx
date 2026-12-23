@@ -1,9 +1,10 @@
+import {Planning} from "@/components/sections/OfferPage";
 import Link from "next/link";
 import Hero from "@/components/sections/Hero";
 import { ProcessPipeline, ServicesPinned, TrustMarquee } from "@/components/sections/HomeTop";
 import { FinalCTA, WorkShowcase } from "@/components/sections/HomeBottom";
 import Testimonials from "@/components/sections/Testimonials";
-import { Bento, Founder, Manifesto, Stats, ToolsTeaser } from "@/components/sections/HomeStatic";
+import { Bento, Founder, Stats, ToolsTeaser } from "@/components/sections/HomeStatic";
 import BlogCard, { ThumbWarpFilter } from "@/components/sections/BlogCard";
 import { SectionHead } from "@/components/sections/SectionHead";
 import InquiryPanel from "@/components/inquiry/InquiryPanel";
@@ -12,8 +13,7 @@ import { JsonLd, personSchema } from "@/lib/schema";
 import { liveCases, storeAppCount } from "@/content/work";
 
 const page = getPage("index");
-// Price line kept exactly as it was on the previous home form (no new prices).
-const PRICE = "Websites from $500 · app features from $1,000 · MVP apps from $2,500";
+
 export const metadata = pageMetadata(page.meta, "/");
 
 export default function Home() {
@@ -24,12 +24,12 @@ export default function Home() {
     <>
       <Hero storeApps={storeAppCount} />
       <TrustMarquee />
-      <Stats />
-      <Manifesto />
+
+
       <ServicesPinned />
-      <ProcessPipeline />
-      <section className="section" data-loc="home-form"><div className="wrap"><InquiryPanel price={PRICE} /></div></section>
-      <WorkShowcase cases={showcase} />
+      <WorkShowcase cases={showcase} /><Stats/><ProcessPipeline /><Planning/>
+      <section className="section" data-loc="home-form"><div className="wrap"><InquiryPanel /></div></section>
+
       <Bento />
       <Founder />
       <Testimonials />
@@ -44,7 +44,7 @@ export default function Home() {
           <div className="mt-12 grid gap-4 md:grid-cols-3">{latest.map((p, i) => <BlogCard key={p.slug} post={p} i={i} />)}</div>
         </div>
       </section>
-      <FinalCTA />
+      <div className="wrap"><h2 className="h2">Before we start</h2>{[["What should I prepare?","Tell us who will use the product, what they need to do and which deadline matters."],["Can I start with one feature?","Yes. We can scope a single workflow in your existing product and agree tests before implementation."],["Who will I work with?","Het leads discovery and communication. Engineers handle design decisions, development and testing."]].map(([q,a])=><details key={q} className="border-b border-line py-5"><summary className="cursor-pointer">{q}</summary><p className="muted mt-3">{a}</p></details>)}</div><FinalCTA />
       <JsonLd data={[personSchema()]} />
     </>
   );
